@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nul ne sera roi — pour les joueurs</title>
+<meta name="description" content="Guide des joueurs : créer son personnage, et ce que tout le monde sait de Valnor. Dix jours avant Samonios.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Nul ne sera roi">
+<meta property="og:description" content="Guide des joueurs : créer son personnage, et ce que tout le monde sait de Valnor. Dix jours avant Samonios.">
+<meta property="og:url" content="https://adereuddre-tech.github.io/nul-ne-sera-roi/">
+<meta property="og:image" content="https://adereuddre-tech.github.io/nul-ne-sera-roi/img/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#13110f;--panel:#1c1916;--ink:#ece5d8;--muted:#a99f90;--line:#3b342d;--blood:#a83226;--blood2:#d0604f;--steel:#8fa0ab}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+a{color:var(--ink);text-decoration-color:var(--blood2);text-underline-offset:3px}
+strong{color:#fff8ec}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.read{max-width:720px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:#0c0b0a}
+.hero figure{margin:0;position:relative}
+.hero img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.hero figcaption{position:absolute;right:12px;bottom:10px;font-size:13px;color:var(--muted);background:#0c0b0acc;padding:2px 8px;border-radius:3px}
+.hero .txt{padding:28px 18px 34px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.hero h1{font-size:clamp(40px,7vw,64px)}
+.hero p{margin:0;color:var(--muted);max-width:34em}
+.kicker{color:var(--blood2);font-weight:700;font-size:15px}
+.bar a:focus-visible,.chips a:focus-visible,summary:focus-visible{outline:2px solid var(--blood2);outline-offset:2px}
+@media(max-width:899px){.hero figcaption{position:static;background:none;padding:6px 18px 0}.hero .txt{padding-top:20px}}
+@media(min-width:900px){.hero{grid-template-columns:minmax(360px,2fr) minmax(0,3fr)}.hero img{max-height:86vh}.hero .txt{order:-1;padding:40px 48px}}
+</style>
+<header class="hero">
+  <figure><img src="img/couverture.jpg" alt="Quatre silhouettes encapuchonnées, vues de dos sous la pluie, remontent une rue boueuse bordée des bannières des sept maisons ; l&#x27;une porte un faisceau de baguettes, et la Halle ferme le haut de la rue" style="object-position:50% 50%"><figcaption>La rue des Tisserands, un soir de pluie.</figcaption></figure>
+  <div class="txt">
+    <h1>Nul ne sera roi</h1>
+    <p>Valnor, dix jours avant Samonios.</p>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:#13110fee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar nav{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:8px 18px;max-width:1240px;margin:0 auto}
+.bar a{flex:none;padding:8px 12px;min-height:40px;font-size:15px;text-decoration:none;color:var(--muted);border-radius:3px}
+.bar a:hover{color:var(--ink);background:var(--panel)}
+</style>
+<div class="bar"><nav aria-label="Sections"><a href="#a-faire">À faire</a><a href="#essentiel">L’essentiel</a><a href="#vous">Vous</a><a href="#monde">La Kevred</a><a href="#personnage">Personnage</a><a href="#les-ascendances">Ascendances</a><a href="#les-classes">Classes</a><a href="#votre-maison">Maison</a><a href="#les-communautes">Communauté</a><a href="#l-equipement-de-depart">Équipement</a><a href="#questions">À m’envoyer</a><a href="#glossaire">Glossaire</a></nav></div>
+
+<style>
+.band{padding:56px 0;border-bottom:1px solid var(--line)}
+.band h2{font-size:clamp(34px,5vw,50px);margin-bottom:18px}
+.band.alt{background:var(--panel)}
+.wa p{margin:0 0 12px}
+.wa ul{margin:0 0 14px;padding-left:20px}
+.wa li{margin:3px 0}
+.todo ol{margin:18px 0;padding-left:28px}.todo li{margin:0 0 12px;padding-left:6px}.todo li::marker{color:var(--blood2);font-weight:700}.todo p{margin:0 0 12px}
+.wa .q{border-left:3px solid var(--blood);padding:2px 0 2px 14px;margin:0 0 26px;color:#fff8ec}
+.note{border-left:3px solid var(--blood);padding:4px 0 4px 16px;color:var(--muted)}
+</style>
+<main>
+<section id="a-faire" class="band alt">
+  <div class="wrap"><div class="read todo">
+    <h2>Pour les joueurs</h2>
+    <p>Voici ce qu’il y a à faire avant la première séance, dans l’ordre. Le reste peut se lire plus tard, et les mots que vous ne connaissez pas sont dans le « <a href="#glossaire">Glossaire</a> ».</p>
+<ol>
+<li><strong>Lire</strong> « <a href="#essentiel">L’essentiel</a> » (où vous êtes et ce qui s’y passe) et « <a href="#vous">Vous</a> » (qui vous êtes quand l’histoire commence).</li>
+<li><strong>Choisir une ascendance</strong> dans « <a href="#les-ascendances">Les ascendances</a> ». Les règles sont celles du livre (sauf le vol, remplacé par un bond), seule l’explication change.</li>
+<li><strong>Choisir une classe</strong> dans « <a href="#les-classes">Les classes</a> ». Elles sont toutes jouables, et la fiche dit à quoi chacune correspond à Valnor.</li>
+<li><strong>Choisir une maison</strong>, ou aucune, dans « <a href="#votre-maison">Votre maison</a> ». Le portrait de chacune, avec ses armes et sa devise, est dans « <a href="#le-grand-conseil-et-les-sept-maisons">Le Grand Conseil et les Sept Maisons</a> », et les autres cas dans « <a href="#ceux-qui-n-ont-pas-de-maison">Ceux qui n’ont pas de maison</a> ».</li>
+<li><strong>Choisir une communauté</strong> dans « <a href="#les-communautes">Les communautés</a> ». Elle dit où vous avez grandi, et elle doit être cohérente avec votre maison.</li>
+<li><strong>Faire votre fiche</strong>, au niveau 1. La marche à suivre est ici, en français, avec la feuille à télécharger à la fin : <a target="_blank" rel="noopener" href="https://aventure-srd-jdr.fr/SRD-daggerheart/regles/creation-personnage.html">Création de personnage</a>. Elle ne couvre que le livre de base, donc pour ce qui vient de <em>Hope &amp; Fear</em>, demandez-moi. Laissez de côté la dernière étape, les liens entre personnages : on les fera ensemble au début de la première séance. Pour savoir à quoi votre équipement ressemble à Valnor et chez qui on le trouve, voyez « <a href="#l-equipement-de-depart">L’équipement de départ</a> ».</li>
+<li><strong>M’envoyer</strong> le nom, l’ascendance, la classe, la maison et la communauté, avec une réponse de deux phrases à chacune des trois questions de « <a href="#questions">À m’envoyer avant la première séance</a> » (une sur Edric Solane, une sur Corwin, une sur Samonios).</li>
+</ol>
+<p>Une fois votre maison choisie, je vous enverrai à part deux ou trois usages de chez vous que les autres ne connaissent pas. D’ici là, si vous avez la moindre question (une règle, une idée de personnage, un mot qui vous échappe, etc.), demandez-moi !</p>
+  </div></div>
+</section>
+
+<section id="essentiel" class="band">
+  <div class="wrap"><div class="read wa">
+    <h2>L’essentiel</h2>
+    <p>Valnor : une république gauloise dans un monde où Rome n’a jamais existé (boue, torques d’or, halles en chêne, épées damassées). Il y a six cents ans, la ville a tué Malorne, le roi-veneur, et a juré de ne plus jamais se donner de roi. Depuis, sept maisons rivales gouvernent ensemble et se surveillent, puisque dès que l’une devient trop puissante les six autres l’accusent de vouloir la couronne. Le système a bien fonctionné pendant des siècles, mais il est à bout de souffle. La cité est devenue immense et des quartiers entiers échappent à la Kevred (la république, dans la vieille langue). La guerre gronde aux frontières, de nouvelles factions contestent le Grand Conseil, et les jeunes des maisons réclament leur part du pouvoir. Surtout, chacun sent qu’un désastre approche, sans pouvoir dire lequel.</p>
+<p>Nous sommes à dix jours de <strong>Samonios</strong>, l’entrée de l’hiver, la nuit où les morts sont censés revenir. Un héros de guerre est en train de mourir, l’empire d’en face (Asharan) construirait des galères, et les différents cultes se détestent cordialement : l’Aube, seule foi légale, les Druides, et les Vates qui ont le monopole de la magie.</p>
+<p><strong>Vous êtes la Chambre Grise</strong>, le petit bureau d’enquête du Grand Conseil, sans grade ni uniforme, installé dans une maison étroite de la rue des Tisserands. Votre chef, <strong>Edric Solane</strong>, vous a recrutés un par un et vous lui devez à peu près tout.</p>
+  </div></div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chips a{font-size:15px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--muted)}
+.chips a:hover{color:var(--ink);border-color:var(--blood)}
+.sub{padding-top:34px}.vous{padding-top:0}
+.sub h3{font-size:clamp(28px,4vw,36px);margin-bottom:12px;color:#fff8ec}
+.sub h3::after{content:"";display:block;width:48px;height:2px;background:var(--blood);margin-top:10px}
+.sub p,.sub li{max-width:70ch}
+.sub ul{padding-left:20px}.sub li{margin:0 0 8px}.sub .leg li{margin:0}
+.sub h4{font-size:22px;margin:44px 0 10px;color:#fff8ec}
+.tbl{margin:18px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--blood2);font-weight:700}
+td:first-child{font-weight:700;color:#fff8ec}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-weight:400;font-size:13px;padding-top:2px}.stack td:empty{display:none}}
+.fig{margin:22px 0 30px;max-width:980px}.fig img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:26px 0 34px}.duo .fig{margin:0}.visages{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 26px;margin:26px 0 30px}.visages .fig{margin:0}.duo p{margin:0}
+@media(min-width:760px){.visages{grid-template-columns:repeat(2,minmax(0,1fr))}.visages .fig:first-child:nth-last-child(odd){grid-column:1/-1}}@media(min-width:900px){.duo{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center;margin:32px 0}}.fig figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:22px 0}
+.carte{position:relative}.carte .cadre{overflow:auto;border-radius:3px}.carte img{height:auto;aspect-ratio:auto;object-fit:fill}
+.zc{position:absolute;opacity:0;width:1px;height:1px}.zl{display:inline-block;margin:0 0 10px;padding:9px 14px;min-height:44px;box-sizing:border-box;border:1px solid currentColor;border-radius:3px;font-size:15px;cursor:pointer}.zl .z1{display:none}
+.zc:focus-visible+.zl{outline:2px solid currentColor;outline-offset:3px}.zc:checked+.zl .z0{display:none}.zc:checked+.zl .z1{display:inline}.zc:checked~.pl .cadre{max-height:78vh}.zc:checked~.pl .cadre img{width:2600px;max-width:none}
+.fig.carte{max-width:none}.pl{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 26px;align-items:start}
+.sub .leg{margin:0;padding:0;list-style:none;counter-reset:n;font-size:15px;line-height:1.35;columns:2;column-gap:22px}.leg li{counter-increment:n;break-inside:avoid;margin:0;padding:4px 0 4px 34px;position:relative}
+.leg li::before{content:counter(n);position:absolute;left:0;top:4px;width:26px;text-align:right;font-weight:700;color:var(--blood2);font-variant-numeric:lining-nums}
+@media(max-width:480px){.sub .leg{columns:1}}@media(min-width:1000px){.pl{grid-template-columns:minmax(0,1fr) 290px}.sub .leg{columns:1}}
+.gal figure{margin:0}.gal img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+.gal figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+</style>
+<style>
+details.card{border:1px solid var(--line);border-radius:4px;background:var(--panel);margin:10px 0;max-width:760px}
+details.card summary{cursor:pointer;padding:12px 16px;min-height:44px;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"+";color:var(--blood2);font-size:22px;line-height:1}
+details.card[open] summary::after{content:"−"}
+details.card summary em{color:var(--muted);font-weight:400}
+details.card>*:not(summary){padding:0 16px}
+details.card>.visages{margin:14px 0 18px}details.card .visages:has(.fig:only-child){max-width:none}details.card>ul{padding-left:36px}details.card>*:last-child{padding-bottom:10px}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}footer p{margin:0 0 8px;max-width:70ch}footer a{color:inherit}
+</style>
+<section id="vous" class="band alt">
+  <div class="wrap sub vous">
+    <h2>Vous</h2>
+    <div class="duo"><figure class="fig"><img src="img/edric.jpg" alt="Edric Solane, petit homme chauve en vieille cape rapiécée, debout dans son grenier au toit de chaume, une pomme à la main, devant une table couverte de faux sceaux, de clés et de crochets ; au mur, des portraits au charbon reliés par des fils et une carte sur une peau" loading="lazy" style="object-position:50% 42%"><figcaption>Edric Solane, dans le grenier de la Chambre Grise.</figcaption></figure><p>Vous êtes les agents de la Chambre Grise, dont l’emblème est un faisceau de baguettes de coudrier. Vous n’avez à peu près rien en commun, car Edric Solane choisit les gens pour leur talent et se moque complètement d’où ils viennent. Deux choses vous réunissent malgré tout : vous savez tous lire le chiffre de Solane, un code qu’il n’a enseigné qu’à ses élèves, et vous avez tous une dette envers lui. Sa fille, Liane Solane, est scribe du Grand Conseil.</p></div>
+
+<p>L’année commence à Samonios, l’entrée de l’hiver, quand l’Autre-Monde touche celui des vivants. Beltaine, l’entrée de l’été, tombe six lunes plus tard. Samonios est dans dix jours et il commence à faire froid.</p>
+  </div>
+</section>
+
+<section id="monde" class="band">
+  <div class="wrap">
+    <h2>La Kevred de Valnor</h2>
+    <nav class="chips"><a href="#la-ville">La ville</a><a href="#le-pays-et-les-voisins">Le pays et les voisins</a><a href="#le-roi-qu-on-a-tue">Le roi qu’on a tué</a><a href="#celtes-et-haldings">Celtes et Haldings</a><a href="#les-maisons">Les maisons</a><a href="#le-grand-conseil-et-les-sept-maisons">Le Grand Conseil et les Sept Maisons</a><a href="#les-charges-et-les-usages">Les charges et les usages</a><a href="#magie-et-foi">Magie et foi</a><a href="#les-puissances-de-la-ville">Les puissances de la ville</a><a href="#les-visages-qu-on-connait">Les visages qu’on connaît</a><a href="#ce-qu-on-raconte">Ce qu’on raconte</a></nav>
+    <section id="la-ville" class="sub"><h3>La ville</h3><p>La Kevred de Valnor, « la république » dans la vieille langue, a six cents ans. En pratique personne ne dit la Kevred sauf dans les discours, on dit Valnor. La ville est construite sur sept collines tout en haut de la vallée de la Vaune, à l’endroit où le fleuve sort des Monts de Givre. C’est la dernière ville avant le col qui mène aux Marches du Nord, et de loin la plus grande et la plus riche du pays.</p>
+<figure class="fig"><img src="img/valnor.jpg" alt="Valnor au crépuscule, vue d&#x27;une barge sur la Vaune : les quais pleins de monde, le pont couvert de maisons, les toits serrés et la Halle sur la colline" loading="lazy" style="object-position:50% 50%"><figcaption>Valnor vue de la Vaune, à la tombée du soir.</figcaption></figure>
+
+<p>Le rempart (terre, poutres et pierre, avec une palissade de chêne au sommet) ne suffit plus depuis longtemps à contenir la population, donc on s’entasse à l’intérieur pendant que les faubourgs, les moulins et les marchés s’étalent dehors le long du fleuve. Tout en haut, sur le Tertre, se trouve la Halle du Grand Conseil, qui a la plus grande charpente en chêne du pays, et tout en bas au bord de la Vaune le Bas-Valnor, avec ses tanneurs, ses brasseurs et ses débardeurs. On construit en bois et en torchis, sous des toits de chaume ou de bardeaux moussus. Les rues sont en terre battue et à la première pluie on a de la boue jusqu’aux chevilles.</p>
+<figure class="fig carte"><input type="checkbox" id="zoom-carte" class="zc"><label for="zoom-carte" class="zl"><span class="z0">Agrandir la carte</span><span class="z1">Revenir à la carte entière</span></label><div class="pl"><div class="cadre" tabindex="0" role="region" aria-label="Carte de Valnor"><img src="img/carte_valnor.jpg" alt="Carte ancienne de Valnor, brûlée sur les bords : les rues, les sept collines, la Vaune, le rempart et les faubourgs" width="3200" height="2379" loading="lazy"></div><ol class="leg" aria-label="Légende de la carte"><li>La Halle du Grand Conseil</li><li>L’Intendance et la Garde du Tertre</li><li>Le Temple Muet, abandonné</li><li>La place aux Herbes</li><li>La Rotonde de l’Aube et son hospice</li><li>La Maison des Vates</li><li>Le domaine des Dastre</li><li>Le domaine des Grisborne</li><li>La Loge des Lovel</li><li>La Maison des Guildes (Ardonne)</li><li>La rue des Tanneurs</li><li>Le comptoir des Orven, le Trésor</li><li>Les Greniers (Vaubelin)</li><li>La rue des Tisserands, la Chambre Grise</li><li>La halle des Tallabrand, en ruine</li><li>Le quartier des Razac</li><li>La cour aux Chaudrons</li><li>Les quais de la Vaune</li><li>L’enclos des combats</li><li>La rue des Chaudronniers</li><li>Le Nemeton, bois sacré</li><li>Le Champ des Boucliers</li><li>Le camp de la Septième</li><li>Le faubourg des Moulins</li><li>Le faubourg du Col</li><li>Les Boues</li><li>Le marché aux bêtes</li></ol></div><figcaption>Valnor et ses faubourgs, sur une vieille carte qui a vu passer quelques pintes.</figcaption></figure>
+
+<p>En contrepartie tout le commerce du nord passe par ici (l’acier des Nains, l’ambre, les fourrures, le sel, le verre et l’or de Lymande), on entend une dizaine de langues sur les quais et un visage étranger n’étonne absolument personne. La monnaie est le statère d’or. Les hommes et femmes libres portent un torque autour du cou. On écrit peu, uniquement pour les registres, les dettes ou les messages chiffrés, puisque la religion interdit de mettre par écrit ce qui est sacré.</p>
+<p>Valnor est donc riche, mais plutôt mal en point. Les votes s’achètent, les grandes maisons sont endettées jusqu’au cou auprès des prêteurs de Lymande, les guildes sont au bord de l’émeute et les soldats obéissent à leur général avant d’obéir au Grand Conseil. La ville a aussi grandi plus vite que la Kevred : dans le Bas-Valnor et les faubourgs, des quartiers entiers règlent leurs affaires entre eux et ne voient pas un magistrat de l’année. Et dans les maisons elles-mêmes, les jeunes en ont assez d’attendre que les vieux leur laissent un siège. Tout le monde sent que quelque chose va craquer, et chacun a son idée sur quoi.</p></section>
+<section id="le-pays-et-les-voisins" class="sub"><h3>Le pays et les voisins</h3><figure class="fig"><img src="img/lymande.jpg" alt="Un canal de Lymande au crépuscule, vu de l&#x27;avant d&#x27;une barge : de hautes halles de chêne sculpté sur pilotis, un four de verrier à gauche, des barques noires chargées d&#x27;amphores et de verre, des marchands qui comptent leurs pièces à droite, et au fond un grand pignon de bronze doré aux spirales garnies de verres bleus, verts et ambre" loading="lazy" style="object-position:50% 50%"><figcaption>Lymande, vue d’une barge qui arrive de Valnor.</figcaption></figure>
+
+<ul>
+<li><strong>Lymande</strong>, à quatre jours de barge, sur le golfe. Cité libre construite sur une lagune par des marins de l’est (canaux, verreries, maisons sur pilotis). Elle a sa langue et ses dieux, et prête de l’argent à tout le monde.</li>
+<li><strong>L’Empire d’Asharan</strong>, de l’autre côté de la Mer de Sel. Immense, riche, gouverné par le Roi-des-Rois Zaâr, réputé immortel. Un été sur trois un de ses satrapes vient razzier les côtes du golfe, et cette année on parle de galères en construction.</li>
+<li><strong>Haldgard</strong>, derrière les Monts de Givre. Le royaume des jarls géants, qui vend des mercenaires et n’a toujours pas digéré sa défaite au col.</li>
+<li><strong>Les Hautes-Forges</strong>, à l’ouest. La cité-montagne des Nains, neutre, qui vend son acier à tous les camps et a un comptoir à Valnor.</li>
+<li><strong>Sylvebrume</strong>, au sud-ouest jusqu’à la mer. La grande forêt des Elfes, les Sylvains, restés fidèles à la vieille foi.</li>
+<li><strong>Kerhill</strong>, une île de l’ouest plus ancienne que les Celtes (allées de menhirs, tombes-tertres, rois-prêtres). D’après les Druides leur science vient de là.</li>
+<li><strong>Les Marches du Nord et les Terres Moussues</strong>, au-delà du col. Le pays des Peaux-Vertes, qui attaquent dans la brume et dont on ne sait pas grand-chose.</li>
+</ul>
+<p><strong>Thornborne.</strong> Il y a deux ans les clans des Peaux-Vertes ont envahi les Marches. La Septième Levée et son chef Corwin, le Torque des Armes, se sont retrouvés encerclés dans la brume au fort de Thornborne et ont tenu, au prix de trois cents lanciers. Les clans ont été écrasés.</p>
+<figure class="fig"><img src="img/thornborne.jpg" alt="La nuit, sur le chemin de ronde de Thornborne, des défenseurs épuisés et blessés guettent la brume ; leur chef lève la main pour les faire taire, du sang sur la neige, et derrière les pieux de grandes ombres floues" loading="lazy" style="object-position:50% 50%"><figcaption>Thornborne, troisième nuit. Corwin demande le silence.</figcaption></figure></section>
+<section id="le-roi-qu-on-a-tue" class="sub"><h3>Le roi qu’on a tué</h3><p>Avant la Kevred il y avait un roi, Malorne, et pour le reste tout dépend de qui raconte. Il était haut comme un chêne, ou bien c’était un type comme un autre. Il menait la Chasse Sauvage, qui passait au-dessus des toits les nuits de Samonios et emportait les enfants qui ne dormaient pas. Il a été tué dans son bois sacré par sept héros, par tout un peuple ou par les siens, et il serait enterré sous le Tertre, à moins qu’on ne l’ait brûlé et jeté dans la Vaune. Quant à son cor, il existe à peu près autant de versions que de conteurs.</p>
+<figure class="fig"><img src="img/veillee.jpg" alt="Une vieille conteuse debout sur un tonneau porte une corne à ses lèvres ; le feu jette son ombre immense sur le mur, et des enfants assis par terre la regardent, l&#x27;un d&#x27;eux les mains sur les oreilles" loading="lazy" style="object-position:50% 50%"><figcaption>La mort du roi, version du Bas-Valnor.</figcaption></figure>
+
+<p>Le seul élément certain est juridique. Après sa mort les fondateurs ont prêté le Serment du Tertre : « Quiconque voudra être roi sera hors la loi, et tout citoyen pourra le tuer sans crime. » Plus grand monde ne croit à l’histoire de Malorne, mais le Serment est toujours en vigueur et on évite encore de prononcer le mot roi en public. L’accusation de vouloir la couronne reste d’ailleurs l’arme politique favorite contre une maison qui devient trop forte.</p></section>
+<section id="celtes-et-haldings" class="sub"><h3>Celtes et Haldings</h3><p>Valnor est une ville celte, mais trois de ses maisons (Dastre, Grisborne et Lovel) sont haldings par les pères. Il y a quatre-vingts ans les jarls de Haldgard, les Géants du nord, passaient le col du Givre tous les étés pour piller, et ces trois maisons avaient perdu tous leurs fils dans cette guerre. Le Grand Conseil a donc acheté une bande de Géants bannis, qui ont reçu les Marches à défricher à condition de défendre le col contre leurs propres cousins. Ils ont respecté l’accord, puis leurs trois chefs ont épousé les trois héritières et récupéré au passage leur nom et leur banc.</p>
+<p>Un Halding du Col fait une tête de plus qu’un Celte. Il porte les cheveux longs noués à la tempe (tondre un chef revient à le déchoir), jure sur ses anneaux d’or et se fait enterrer dans une barque avec ses armes. Pour les noms d’oiseaux : le peuple appelle les Haldings « les Grands », eux appellent les Celtes « les Welches », et à Haldgard on appelle ceux du Col « les vendus ».</p></section>
+<section id="les-maisons" class="sub"><h3>Les maisons</h3><p>À Valnor il faut appartenir à une maison, sinon on ne compte pas. Une maison est beaucoup plus qu’une famille, c’est une faction, presque un petit peuple. Cela fait trois sortes d’habitants.</p>
+<p><strong>Les membres.</strong> La famille qui donne son nom à la maison, avec celles de son sang. Ce sont tous des combattants, entraînés depuis l’enfance et placés au premier rang quand on convoque les levées. Ils occupent les charges et les sièges du Grand Conseil, possèdent la moitié des terres de la vallée, et à Samonios comme à Beltaine les Druides leur donnent le Gui, un breuvage sacré et très cher auquel les autres n’ont pas droit.</p>
+<p><strong>Les dépendants.</strong> L’essentiel de la population, soit des milliers de familles accumulées en six siècles de conquêtes, d’alliances, de dettes et de mariages (artisans, débardeurs, lanciers, fermiers, bergers, etc.). Ils sont libres, portent le torque et se disent « des Dastre » ou « des Ardonne » sans en porter le nom. La maison leur doit justice et protection en échange de leur obéissance, et on peut monter, par un mariage ou par une adoption sur le banc.</p>
+<p><strong>Ceux du dehors.</strong> Les étrangers (marchands de Lymande, mercenaires de Haldgard, Nains, Sylvains, Gens des Îles et des Marais) et les bannis. Ils sont partout et la ville leur doit une bonne partie de sa richesse, mais personne ne parle pour eux et la loi les protège moins.</p>
+<p>L’ascendance n’entre pas en ligne de compte : un Nain dont la famille sert les Orven depuis trois générations est des Orven, alors qu’un Celte de Lymande reste un étranger.</p></section>
+<section id="le-grand-conseil-et-les-sept-maisons" class="sub"><h3>Le Grand Conseil et les Sept Maisons</h3><p>Le Grand Conseil des Quarante-Neuf siège dans la Halle : sept bancs de sept sièges, un banc par maison, qui parle au nom de tous les siens. On vote à main levée, banc par banc. Pour passer, une loi doit réunir vingt-cinq voix, dont au moins une venant de six maisons sur sept, ce qui veut dire qu’une maison isolée ne peut rien bloquer alors que deux maisons alliées bloquent tout. D’où le proverbe : « Une maison boude, deux maisons ferment ».</p>
+<figure class="fig"><img src="img/halle.jpg" alt="Les marches de la Halle du Grand Conseil sous la pluie, la foule, les gardes aux haches et une silhouette voilée assise sur les marches, deux tourterelles sur les épaules" loading="lazy" style="object-position:50% 50%"><figcaption>Les marches de la Halle, un jour de séance.</figcaption></figure>
+
+<p>Ce qui suit est ce qu’on raconte des uns et des autres à la taverne, avec les signes auxquels on les reconnaît. Un dépendant, un adopté ou l’enfant de deux maisons peut très bien ne ressembler à rien de tout cela.</p>
+<div class="duo"><figure class="fig"><img src="img/dastre.jpg" alt="Un seigneur Dastre à cheval, son jeune porte-bannière aux longs cheveux blonds et des rangs de cavaliers aux boucliers semblables, l&#x27;arbre noir sur champ d&#x27;argent" loading="lazy" style="object-position:50% 32%"><figcaption>Dastre : l’arbre arraché, noir sur argent.</figcaption></figure><p><strong>Dastre.</strong> Hautes vallées et haras. Ils président le Grand Conseil et fournissent la cavalerie. Fiers, réservés et plutôt rancuniers. Teint clair, long bouclier en amande. Armes : un arbre noir arraché, à quatorze branches, sur argent. Devise : « Ce qui tombe repousse ».</p></div>
+
+<div class="duo"><figure class="fig"><img src="img/grisborne.jpg" alt="Un guerrier Grisborne à la hache dans un camp d&#x27;hiver, son casque dans la neige, sous la bannière aux sept besants d&#x27;or, et les siens derrière lui" loading="lazy" style="object-position:50% 12%"><figcaption>Grisborne : les sept besants d’or.</figcaption></figure><p><strong>Grisborne.</strong> Crête du col, avec ses forts et les villages des Marches. Ils fournissent l’infanterie lourde. Durs, taciturnes, et on peut compter sur leur parole. Peau rougie et crevassée par le froid, et un pavois (un grand bouclier rectangulaire et cintré) qui leur monte jusqu’au menton. Armes : sept besants d’or (des disques) en cercle, sur bleu sombre. Devise : « Sous la neige, la braise ».</p></div>
+
+<div class="duo"><figure class="fig"><img src="img/lovel.jpg" alt="Une capitaine Lovel et ses trois chiens devant ses lanciers, la nuit, sous la bannière rouge sombre à la chaîne rompue" loading="lazy" style="object-position:50% 21%"><figcaption>Lovel : la chaîne rompue.</figcaption></figure><p><strong>Lovel.</strong> Forêt du col et Bois Gris. Ils fournissent les capitaines, les veneurs et les chiens de guerre. Très loyaux entre eux, froids avec les autres. Teint pâle, bouclier rond. Armes : une chaîne d’argent rompue, sur bordeaux. Devise : « Qui court seul meurt seul ».</p></div>
+
+<div class="duo"><figure class="fig"><img src="img/ardonne.jpg" alt="Un guerrier Ardonne au marteau de guerre sort de la chênaie, ses hommes derrière lui, près de la plaque aux trois glands" loading="lazy" style="object-position:50% 38%"><figcaption>Ardonne : les trois glands d’or.</figcaption></figure><p><strong>Ardonne.</strong> Chênaies de l’est. Leurs dépendants sont les bouchers, les tanneurs et les brasseurs, ce qui fait d’eux les porte-parole des Guildes. Francs, rudes et courageux. Teint brun, long bouclier à six pans et une nette préférence pour le marteau de guerre. Armes : trois glands d’or, sur vert sombre. Devise : « Nous marchons en compagnie ».</p></div>
+
+<div class="duo"><figure class="fig"><img src="img/orven.jpg" alt="Une guerrière Orven à sa table au bord de la Vaune, sous l&#x27;enseigne à la tour d&#x27;or, et ses gens qui chargent les barges" loading="lazy" style="object-position:50% 12%"><figcaption>Orven : la tour d’or aux trois portes.</figcaption></figure><p><strong>Orven.</strong> Basses-Terres et rives de la Vaune. Ils ont les marchands, les bateliers et la main sur le Trésor de la ville. Habiles, polis et méfiants. Taches de rousseur, et un petit bouclier de poing qu’ils cachent sous le manteau. Armes : une tour d’or ouverte de trois portes, sur rouge orangé. Devise : « Toujours une autre porte ».</p></div>
+
+<div class="duo"><figure class="fig"><img src="img/vaubelin.jpg" alt="Un mur de boucliers Vaubelin au bord d&#x27;un bief, sous une tenture de laine écrue à bande violette en zigzag" loading="lazy" style="object-position:50% 20%"><figcaption>Vaubelin : la bande en zigzag et les trois fuseaux.</figcaption></figure><p><strong>Vaubelin.</strong> Prés et biefs du Haut-Val, plus les Greniers de la ville. Ils ont les drapiers, les tisserands et les bergers. Prudents, économes, attachés à leurs terres. Teint rose, grand bouclier d’osier assez large pour couvrir aussi le voisin. Armes : une bande violette en zigzag et trois fuseaux violets, sur laine écrue. Devise : « Qui nous tond nous doit ».</p></div>
+
+<div class="duo"><figure class="fig"><img src="img/tallabrand.jpg" alt="Un Tallabrand en brigandine noire devant une halle de pierre du col, sous la bannière à la corne vide, la nuit, face aux siens et à des villageois qui tendent leurs bols" loading="lazy" style="object-position:50% 22%"><figcaption>Tallabrand : la corne d’abondance, renversée et vide.</figcaption></figure><p><strong>Tallabrand.</strong> Rochers du col, puis un domaine de plaine où ils ont tout perdu. Il leur reste quelques villages et la garde du texte du Serment. Très fervents de l’Aube, à laquelle ils donnent leurs cadets, ce qui ne les empêche pas d’aimer la bonne chère. Teint rougeaud, bouclier noir en croissant. Armes : une corne d’abondance d’argent, renversée et vide, sur noir. Devise : « Pour que la ville reste pure ».</p></div>
+
+<p>En droit les sept maisons sont égales. En fait Dastre, Grisborne et Lovel ont les armées, Orven a les dettes, Ardonne la rue et Vaubelin le grain, tandis que Tallabrand n’a plus grand-chose. Chacune a aussi ses coutumes et ses interdits, que personne ne prend la peine d’expliquer aux autres.</p>
+<h4 id="ceux-qui-n-ont-pas-de-maison">Ceux qui n’ont pas de maison</h4>
+<p>Restent ceux qui n’ont pas de banc, et cela fait beaucoup de monde. On vit très bien à Valnor sans maison, à condition de savoir qui répondra de vous le jour où la Garde du Tertre posera des questions.</p>
+<div class="duo"><figure class="fig"><img src="img/sansbanc.jpg" alt="Sur un quai boueux, un homme maigre en tablier de cuir, assis sur un tonneau, et un grand débardeur tiennent chacun un bout d&#x27;une cordelette à nœuds ; une femme aux cheveux noirs, de la craie sur les épaules, écoute, appuyée sur une pioche ; tout le quartier regarde, et deux gardes restent en haut des marches" loading="lazy" style="object-position:50% 50%"><figcaption>Un Razac, une Dounac, et la dette d’un débardeur.</figcaption></figure><p><strong>Les Sans-Banc.</strong> Les Dounac et les Razac sont aussi anciens que les Sept mais n’ont pas de banc, pour des raisons qui varient selon les conteurs et dont les intéressés refusent de parler. Un Sans-Banc ne siège pas, ne porte pas le torque et aux yeux de la loi c’est un banni, mais dans le Bas-Valnor on l’écoute. Les Dounac (teint crayeux, pas bavards) vivraient dans les carrières et les puits sous la ville. Les Razac (teint plombé, débrouillards) tiennent les quais et les égouts, et à peu près tout ce qui passe dessus ou dessous sans être déclaré.</p></div>
+
+<div class="duo"><figure class="fig"><img src="img/marches.jpg" alt="Dans la neige, trois voisins poussent ensemble le lourd portail de rondins de leur hameau : un grand Halding blond, une femme en châle à carreaux, la hache à la ceinture, et un petit homme des Corniches, pieds nus ; derrière eux, un vieil homme se tient à la porte d&#x27;une maison de bois et deux chèvres attendent" loading="lazy" style="object-position:50% 50%"><figcaption>Un hameau des Marches, à l’heure de fermer.</figcaption></figure><p><strong>Les Gens des Marches.</strong> Le pays au-delà du col : des forts, des villages de Haldings et, passé le dernier fort, des hameaux qui ne sont sur aucun registre. Sur le papier ils dépendent des Grisborne. En pratique la ville est loin et on s’arrange entre voisins (Haldings du Col, colons celtes, Gens des Corniches, déserteurs, Gobelins de passage, quelques Trouvés, etc.). La guerre d’il y a deux ans a vidé une partie des villages, et beaucoup de leurs habitants vivent maintenant au faubourg du Col, en attendant qu’on leur dise s’ils peuvent rentrer. On les reconnaît assez facilement : ils dorment habillés et vérifient deux fois que la porte est fermée.</p></div>
+
+<p><strong>Les étrangers.</strong> Personne ne parle pour eux au Grand Conseil. Pour s’installer il leur faut un garant, c’est-à-dire quelqu’un du pays qui répond d’eux et paie leurs amendes, et chacun a le sien :</p>
+<ul>
+<li><strong>Les Lymandins</strong> ont le comptoir des Changeurs. Riches, polis, et tenus pour responsables de toutes les dettes de la ville, ce qui est à peu près exact.</li>
+<li><strong>Les Nains</strong> ont celui des Hautes-Forges, qui paie l’amende sans discuter et fait travailler le coupable jusqu’à ce qu’il ait remboursé.</li>
+<li><strong>Les Haldings de Haldgard</strong> ont leur contrat de mercenaire, valable tant qu’on les paie. Ceux du Col refusent en général de boire avec eux.</li>
+<li><strong>Les Fils des Steppes</strong> ont la levée où ils servent. On leur promet le torque au bout de quinze ans de service, et il paraît que c’est déjà arrivé.</li>
+<li><strong>Les Sylvains et les Fir-Bolg</strong> ont le Nemeton, ce qui ne les aide pas beaucoup quand la plainte vient de l’Aube.</li>
+<li><strong>Les Gens des Îles, des Lagunes et des Marais</strong> ont le plus souvent un patron de barge, des Orven ou des Razac, qui répond d’eux quand cela l’arrange.</li>
+</ul>
+<div class="duo"><figure class="fig"><img src="img/affranchis.jpg" alt="Dans la cour d&#x27;une forge, un Nain ouvre le collier de fer d&#x27;un homme aux cheveux gris assis sur un tabouret, une main de fer posée sur le genou ; un marchand en manteau vert a déjà la main sur son épaule et tient des bâtons à encoches ; d&#x27;autres attendent leur tour contre la clôture" loading="lazy" style="object-position:50% 50%"><figcaption>Un Ferré, le jour où il a fini de payer.</figcaption></figure><p><strong>Les affranchis.</strong> Des captifs rachetés à Asharan, des combattants sortis vivants de l’enclos des combats, des Ferrés qui ont fini de payer leur dette aux Hautes-Forges, etc. Ils sont libres et personne n’a le droit de les reprendre, mais ils n’ont pas de maison pour autant, et celui qui les a libérés leur rappelle volontiers ce qu’ils lui doivent. Beaucoup de Marqués sont dans ce cas.</p></div>
+
+<div class="duo"><figure class="fig"><img src="img/bannis.jpg" alt="La nuit, à la porte de derrière d&#x27;une maison de bois, une vieille femme au torque de bronze donne un pain enveloppé dans un linge à un homme au cou nu, resté dehors dans la boue ; derrière elle, une petite fille tient un manteau plié" loading="lazy" style="object-position:50% 50%"><figcaption>Un banni, un soir, chez sa mère.</figcaption></figure><p><strong>Les bannis.</strong> Ceux qu’une maison a chassés, pour un meurtre, une dette, un mariage ou une opinion. On leur retire le torque devant tout le monde et leurs parents n’ont plus le droit de les nourrir (ils le font quand même, mais la nuit). Un banni peut habiter en ville, en général dans le Bas-Valnor, à condition de ne pas remettre les pieds chez les siens. Les déserteurs et les mages sans serment sont plus mal lotis, puisqu’on les cherche.</p></div>
+
+<p>Tout cela n’est pas définitif. Un mariage, une adoption ou la faveur d’un Torque peut donner une maison à n’importe qui, et une maison qui a banni quelqu’un peut voter son retour, ce qui arrive surtout quand il est devenu riche.</p></section>
+<section id="les-charges-et-les-usages" class="sub"><h3>Les charges et les usages</h3><p><strong>Les Torques.</strong> Les deux magistrats suprêmes, élus pour un an à Beltaine, reconnaissables à leur torque d’or massif. Le Torque des Armes commande les levées, le Torque de la Cité gouverne la ville, et chacun a un droit de veto sur les décisions de l’autre et sur les lois du Grand Conseil. Quand on prend la charge la fin du nom change en -win (-wen pour une femme) : Osmaël est ainsi devenu Oswin.</p>
+<p><strong>Le Doyen.</strong> Il préside le Grand Conseil, vote en dernier et à voix haute, et garde la mémoire du Serment. La charge est à vie. Chaque Doyen désigne son successeur, que le Grand Conseil acclame, et en six siècles ils ont tous désigné un Dastre. Marovar Dastre, le Doyen actuel, n’a encore désigné personne, ce qui fait beaucoup parler.</p>
+<p><strong>Le Brenn.</strong> Vieux titre de chef de guerre, que les guerriers donnent à un vainqueur en le hissant sur un bouclier. C’est un honneur, sans aucun pouvoir légal.</p>
+<p><strong>Les levées.</strong> L’armée de Valnor, composée d’hommes libres et divisée en levées numérotées (dix lances de quatre cents guerriers chacune). L’encadrement vient surtout des maisons Dastre, Grisborne et Lovel. Certains chefs ont en plus des leudes, c’est-à-dire des guerriers qui ont juré sur leurs armes de les suivre jusqu’à la mort. Ce serment les lie à un homme et pas à Valnor, ce qui a son importance quand les deux ne sont plus d’accord.</p>
+<p><strong>Le plaid.</strong> L’assemblée des hommes libres en armes, une fois par an à Beltaine. Le Grand Conseil fait les lois et le plaid les approuve en tapant sur les boucliers, ou les siffle.</p>
+<p><strong>La loi.</strong> Elle est courte et tous les enfants la connaissent par cœur. Nul ne voudra être roi, nul ne tirera l’arme dans la Halle, nul ne pactisera avec un démon. Celui qui vole rend le double, le faux témoin prend la peine qu’il voulait faire infliger à l’autre, et on ne revient pas sur une parole jurée sur les armes. Celui qui tue paie le prix du sang à la famille ou subit sa vengeance : un coffre d’or pour le membre d’une maison, deux sacs pour un dépendant, deux poignées pour un étranger ou un banni.</p>
+<p><strong>La Garde du Tertre.</strong> La police criminelle du Grand Conseil, dirigée par son Maître Segovax Ghast, surnommé le Boiteux. Les cachots sont sous la Halle.</p></section>
+<section id="magie-et-foi" class="sub"><h3>Magie et foi</h3><p>La magie est un savoir rare et très encadré. La vieille science celte a trois branches : les Druides s’occupent des bois et de la loi ancienne, les Vates des présages, les bardes de la mémoire. S’y ajoute depuis quatre siècles une religion venue de l’est, la Foi de l’Aube. Tout ce monde cohabite assez mal.</p>
+<div class="duo"><figure class="fig"><img src="img/vates.jpg" alt="La cour de la Maison des Vates : un vieux devin en robe bleue lève son bâton courbe vers un vol de tourterelles, des clercs notent sur des tablettes de cire, un apprenti couvert de plumes laisse tomber la sienne dans la boue" loading="lazy" style="object-position:50% 50%"><figcaption>La Maison des Vates, à l’heure des présages.</figcaption></figure><p><strong>La Maison des Vates.</strong> Elle lit les présages pour le Grand Conseil et a le monopole de la magie de la Cité. Un mage qui lui a prêté serment porte un torque d’argent et travaille pour l’État, un mage sans serment est exilé ou pendu. Elle n’accepte toutefois que ceux qui ont appris la magie. Ceux qui l’ont dans le sang ne prêtent pas serment et aucune loi ne les vise, mais on les regarde de travers. Elle est dirigée par le Grand Vate, Merys.</p></div>
+
+<div class="duo"><figure class="fig"><img src="img/nemeton.jpg" alt="Au crépuscule, un vieux Druide perché sur une échelle coupe le gui d&#x27;un chêne énorme à la faucille d&#x27;or ; d&#x27;autres tendent un drap blanc, la foule regarde entre les pierres levées, et les armes de fer sont en tas à l&#x27;écart" loading="lazy" style="object-position:50% 50%"><figcaption>La coupe du gui au Nemeton. Le fer reste à l’entrée.</figcaption></figure><p><strong>Le Nemeton.</strong> Le bois sacré des Druides, au nord des murs, dirigé par l’Archidruide Esunertos. On y coupe le gui à la faucille d’or. Les Druides ont surtout des interdits, qu’ils refusent évidemment d’écrire : ne pas couper un chêne vivant, ne pas verser le sang dans un bois sacré, ne pas y entrer avec du fer, ne jamais représenter une bête, ne refuser ni le feu ni le pain à un voyageur, etc.</p></div>
+
+<div class="duo"><figure class="fig"><img src="img/bardes.jpg" alt="Dans une longue maison de bois sans fenêtre, au lever du jour, un élève pieds nus récite debout, les yeux fermés ; Maîtresse Bricta, vieille femme en cape à carreaux, écoute, la main en cornet, et tient une branche à grelots ; d&#x27;autres élèves sont couchés dans la paille avec une pierre sur le ventre" loading="lazy" style="object-position:50% 50%"><figcaption>Le Four, un matin de récitation.</figcaption></figure><p><strong>L’Ordre des Bardes.</strong> Les bardes retiennent ce que la vieille science refuse d’écrire : généalogies, hauts faits, vieilles querelles, etc. Leur école est au faubourg des Moulins, une longue maison sans fenêtre que tout le monde appelle le Four. On y apprend les textes par cœur pendant sept hivers, couché dans le noir avec une pierre sur le ventre (il paraît que cela aide), et on les récite au lever du jour devant Maîtresse Bricta, qui est à moitié sourde et entend quand même toutes les fautes. Un barde reçu porte une branche à grelots, de bronze en général, d’argent pour les sept qui servent les Sept Maisons. Quand il l’agite on se tait, et tant qu’il la tient la coutume interdit de le frapper, même quand on est le sujet de la satire. Les Vates réclament depuis longtemps que l’ordre leur prête serment, parce que certains chants font des choses que la musique n’explique pas. L’ordre répond que c’est simplement bien chanté.</p></div>
+
+<div class="duo"><figure class="fig"><img src="img/rotonde.jpg" alt="Dans la Rotonde, sous un rayon de soleil qui tombe du toit ouvert, le Haut-Prêtre Osric, crâne rasé et roue d&#x27;or sur la poitrine, donne un pain à un vieil homme devant la foule, pendant qu&#x27;on sonne les cloches" loading="lazy" style="object-position:50% 50%"><figcaption>Osric, le Haut-Prêtre, à la Rotonde, au lever du soleil.</figcaption></figure><p><strong>La Foi de l’Aube.</strong> Le culte du soleil levant, dirigé par le Haut-Prêtre Osric. C’est la foi officielle, et la seule légale, depuis la guerre du Col : elle a aidé à défendre la ville contre les Haldings, puis à conclure l’alliance avec ceux du Col, qui la prient aujourd’hui comme tout le monde. Elle est surtout très populaire parce qu’elle arrive toujours à trouver du pain, et en quantité, pour nourrir les pauvres, même les mauvaises années. Temples ronds ouverts sur le ciel, cloches de bronze, hospices, droit d’asile, et dix commandements que les fidèles respectent pour la plupart (tu n’adoreras que la lumière, tu ne pactiseras pas avec la nuit, tu ne refuseras pas l’asile à qui touche la cloche, etc.). L’Ordre du Fléau traque pour son compte les mages sans serment et tout ce qui ressemble à de la sorcellerie.</p></div>
+
+<p>On se salue aux processions, on s’assoit côte à côte au Grand Conseil et on se déteste. L’Aube tolère la vieille foi en ville parce que les Sept tiennent à leurs Druides, mais la persécute partout ailleurs. Les Vates méprisent les Druides et c’est réciproque.</p></section>
+<section id="les-puissances-de-la-ville" class="sub"><h3>Les puissances de la ville</h3><p>La principale puissance de Valnor reste le Grand Conseil, qui fait les lois et dont tout le monde se plaint. Viennent ensuite celles dont on a déjà parlé : la Maison des Vates (le monopole de la magie), le Nemeton (les Druides, auxquels les Sept tiennent beaucoup), la Foi de l’Aube (la religion officielle et le pain des pauvres) et les levées (l’armée). Il faut leur en ajouter quelques autres, qui comptent de plus en plus :</p>
+<ul>
+<li><strong>La Septième Levée.</strong> Celle de Corwin, le Torque des Armes : des Haldings des Marches et des lanciers du Bas-Valnor, sous une roue à sept rayons. Elle tient les Marches du Nord et le peuple l’adore.</li>
+<li><strong>Les Guildes.</strong> Vingt-quatre métiers derrière Baldwin Fourche. Elles réclament du pain, du travail et la justice pour le Bas-Valnor.</li>
+<li><strong>Les Changeurs de Lymande.</strong> La Compagnie des Changeurs (une main ouverte) et la Maison Carravo (une balance de verre), qui prêtent à tout le monde, y compris aux Sept et à la Kevred elle-même.</li>
+<li><strong>Le Velours.</strong> À Valnor on pourrait louer un meurtre comme on loue une barge, et ceux qui proposent ce service s’appelleraient le Velours. La Garde du Tertre n’a jamais rien pu prouver.</li>
+</ul></section>
+<section id="les-visages-qu-on-connait" class="sub"><h3>Les visages qu’on connaît</h3><p>Ceux dont tout Valnor parle, et leur réputation (vraie ou fausse).</p>
+<div class="tbl"><table class="stack">
+<thead>
+<tr>
+<th>Qui</th>
+<th>Ce qu’on en dit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="
+
+Qui">Corwin, Torque des Armes</td>
+<td data-l="Ce qu&#x27;on en dit">Fils de meunier, entré comme simple soldat dans la Septième, que les Haldings des Marches ont fini par faire Brenn. Il a tenu Thornborne et en est revenu malade.</td>
+</tr>
+<tr>
+<td data-l="
+
+Qui">Marovar Dastre, le Doyen</td>
+<td data-l="Ce qu&#x27;on en dit">Soixante-huit ans, Halding par son père. Sévère, respecté, craint.</td>
+</tr>
+<tr>
+<td data-l="
+
+Qui">Oswin Tallabrand, Torque de la Cité</td>
+<td data-l="Ce qu&#x27;on en dit">Gras, rieur, des bagues à tous les doigts, toujours fourré à la Rotonde. Il aurait été élu avec l’argent des Changeurs.</td>
+</tr>
+<tr>
+<td data-l="
+
+Qui">Merys, le Grand Vate</td>
+<td data-l="Ce qu&#x27;on en dit">Un vieil homme doux et fatigué, qu’on voit rarement sans ses tourterelles.</td>
+</tr>
+<tr>
+<td data-l="
+
+Qui">Esunertos, l’Archidruide</td>
+<td data-l="Ce qu&#x27;on en dit">Un savant tranquille, sa faucille d’or à la ceinture.</td>
+</tr>
+<tr>
+<td data-l="
+
+Qui">Osric, le Haut-Prêtre de l’Aube</td>
+<td data-l="Ce qu&#x27;on en dit">Un homme bon, qui pleure facilement. Il s’occupe des hospices et de la Rotonde.</td>
+</tr>
+<tr>
+<td data-l="
+
+Qui">Segovax Ghast, Maître de la Garde</td>
+<td data-l="Ce qu&#x27;on en dit">Dur, intelligent, une jambe cerclée de fer.</td>
+</tr>
+<tr>
+<td data-l="
+
+Qui">Ysolde Carravo</td>
+<td data-l="Ce qu&#x27;on en dit">Étrangère et trois fois veuve. Elle a racheté les dettes de la maison Orven, siège désormais sur son banc et tient le Trésor.</td>
+</tr>
+<tr>
+<td data-l="
+
+Qui">Baldwin Fourche, chef des Guildes</td>
+<td data-l="Ce qu&#x27;on en dit">Un ancien tanneur, si souvent Torque de la Cité qu’on a continué à l’appeler Baldwin.</td>
+</tr>
+<tr>
+<td data-l="
+
+Qui">Aénor Vel</td>
+<td data-l="Ce qu&#x27;on en dit">Druidesse de Sylvebrume, adoptée sur le banc Dastre, seule Elfe du Grand Conseil.</td>
+</tr>
+<tr>
+<td data-l="
+
+Qui">Tarnos</td>
+<td data-l="Ce qu&#x27;on en dit">Dix-huit ans, fils de Corwin, capitaine dans la Septième.</td>
+</tr>
+<tr>
+<td data-l="
+
+Qui">Edric Solane</td>
+<td data-l="Ce qu&#x27;on en dit">Votre chef. Un ancien Vate, qui a quitté la Maison il y a vingt ans pour fonder la Chambre Grise.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="visages"><figure class="fig"><img src="img/marovar.jpg" alt="Marovar Dastre, grand vieillard aux tresses et à la moustache blanches, en noir, torque d&#x27;or au cou et arbre d&#x27;argent à l&#x27;épaule, debout dans l&#x27;immense Halle aux piliers sculptés, sous les sept bannières des maisons ; en face de lui, sur les bancs, Oswin, Ysolde, Baldwin et Osric" loading="lazy"><figcaption>Marovar Dastre, le Doyen, au moment du vote.</figcaption></figure><figure class="fig"><img src="img/corwin.jpg" alt="Corwin, le Torque des Armes, se penche de sa litière vers un enfant, sous la pluie, entouré de la foule et de ses leudes" loading="lazy"><figcaption>Corwin, le Torque des Armes, sur le chemin de la Halle.</figcaption></figure><figure class="fig"><img src="img/oswin.jpg" alt="Oswin Tallabrand, gros homme en cape à carreaux rouges et jaunes doublée de fourrure, des bagues à tous les doigts, braille un toast au milieu d&#x27;un banquet, une main sur l&#x27;épaule d&#x27;un voisin qui voudrait être ailleurs" loading="lazy"><figcaption>Oswin Tallabrand, le Torque de la Cité, à table.</figcaption></figure><figure class="fig"><img src="img/merys.jpg" alt="Merys, petit vieillard chauve et maigre en robe bleue, une tourterelle endormie sur l&#x27;épaule et une autre sur sa tablette de cire, dans l&#x27;immense salle des rouleaux où travaillent les Vates" loading="lazy"><figcaption>Merys, le Grand Vate, tard dans la salle des rouleaux.</figcaption></figure><figure class="fig"><img src="img/ysolde.jpg" alt="Ysolde Carravo, en robe noire drapée, un pendentif de verre bleu au cou, pèse des pièces d&#x27;or sur une balance de bronze sans quitter des yeux un homme qui porte la main à son torque" loading="lazy"><figcaption>Ysolde Carravo, au Trésor, avec un débiteur.</figcaption></figure><figure class="fig"><img src="img/baldwin.jpg" alt="Baldwin Fourche, crâne rasé et barbe noire, tablier de cuir et chaîne de bronze, debout sur une charrette, brandit un marteau de guerre devant une foule d&#x27;ouvriers aux poings levés, sous les enseignes des métiers" loading="lazy"><figcaption>Baldwin Fourche, dans la cour des tanneries.</figcaption></figure><figure class="fig"><img src="img/aenor.jpg" alt="Aénor Vel, grande Elfe brune aux longues tresses, robe vert mousse, broche d&#x27;or en faucille et brin de gui à la ceinture, descend les marches de la Halle sous la pluie, entre deux rangs de gens qui s&#x27;écartent" loading="lazy"><figcaption>Aénor Vel, la seule Elfe du Grand Conseil.</figcaption></figure></div></section>
+<section id="ce-qu-on-raconte" class="sub"><h3>Ce qu’on raconte</h3><p><strong>Dans les tavernes.</strong> Que des lavandières battent aux gués de la Vaune, les nuits de brouillard, les chemises de ceux qui vont mourir dans l’année. Qu’on boit dans certaines caves des quais à la santé de Zaâr, le Roi-des-Rois d’Asharan. Et que les nuits sans lune, dans les bois de la vallée, des gens dansent sous des peaux en criant des noms d’avant la Kevred. L’Ordre du Fléau en pend quelques-uns tous les hivers sur dénonciation, bien que personne n’ait jamais pu décrire une de ces danses pour y avoir assisté.</p>
+<p><strong>Ce qu’on craint à voix basse.</strong> On en parle le soir, en touchant du fer, et chacun a une grand-mère qui en savait plus long que les autres.</p>
+<ul>
+<li><strong>Celui qui dort.</strong> On évite de dire ce que c’est, de peur de le réveiller. Selon les vallées on l’appelle le Ver, la Guivre, la Vouivre ou la Grand-Goule. Il serait couché sous une colline, sur l’or d’un mort, ou au fond d’un lac avec une pierre qui luit au front. Les vieilles femmes défendent de creuser là où la neige ne tient pas, et personne n’a très envie de vérifier.</li>
+<li><strong>Les Peaux-Vertes.</strong> D’après les vieilles on ne les entend jamais venir : la brume passe sous la porte, le feu baisse, et au matin il manque quelqu’un. Ils ne crient pas, ne répondent pas quand on leur parle et n’ont jamais demandé de rançon. Dans les Marches on garde une braise allumée la nuit.</li>
+<li><strong>Les Gobelins.</strong> Ils monteraient la nuit par les caves et les puits pour voler une chaussure, une cuillère ou une dent de lait, et ce qu’ils vous ont pris leur donnerait des droits sur vous. Contre eux on jette une poignée de lentilles sur le seuil, parce qu’un Gobelin ne pourrait pas s’empêcher de les compter jusqu’au matin (au marché, ce sont des Gobelins qui vendent les lentilles).</li>
+<li><strong>Les trois fièvres</strong>, que la plupart des Valnorais n’ont jamais vues : la Fièvre des Spores (respirer la brume des Peaux-Vertes rendrait malade, puis fou), la Fièvre d’Or (Asharan enverrait ses démons occuper le corps des gens) et la Fièvre Buissonnière (le malade se lèverait la nuit sans se réveiller, irait courir les champs et rentrerait au matin affamé, les ongles noirs, de la paille dans les cheveux et sans se souvenir de rien). La troisième touche surtout les hommes mariés, et leurs femmes la soignent au balai.</li>
+<li><strong>La nuit de Samonios.</strong> On garde les enfants à la maison, même quand on n’y croit pas trop.</li>
+</ul></section>
+  </div>
+</section>
+
+<section id="personnage" class="band alt">
+  <div class="wrap">
+    <h2>Votre personnage</h2>
+    <div class="read"><p>Vous commencez au niveau 1. Choisissez une ascendance, une classe, une maison et une communauté, puis prenez l’équipement de départ. Les règles sont celles du livre et de son supplément, <em>Hope &amp; Fear</em>, et vous trouverez ici à quoi chaque choix correspond à Valnor.</p></div>
+    <nav class="chips"><a href="#les-ascendances">Les ascendances</a><a href="#les-classes">Les classes</a><a href="#votre-maison">Votre maison</a><a href="#les-communautes">Les communautés</a><a href="#l-equipement-de-depart">L’équipement de départ</a></nav>
+    <section id="les-ascendances" class="sub"><h3>Les ascendances</h3><p>Toutes les ascendances du livre et du supplément sont jouables. En dehors des Humains aucune n’est tout à fait humaine : les Nains, les Elfes et les Gobelins ont l’allure qu’on leur connaît dans les contes, et les autres sont faits dans le même esprit. En revanche personne ne ressemble à un animal (ni homme-chat, ni homme-grenouille, ni homme-tortue). Les capacités gardent exactement le même effet de jeu (sauf le vol, remplacé par un bond chez les Gens des Sources et les Aubins), seule l’explication change : ce qui venait d’une bête dans le livre (carapace, longue langue, griffes, etc.) devient un don, un rite ou une technique. Quand la capacité change de nom, le nom du livre est indiqué en italique.</p>
+<p>Pour une ascendance mixte on applique la règle du livre, à savoir la première capacité de l’une et la seconde de l’autre. Mélanges courants : Géant et Humain chez les Dastre, les Grisborne et les Lovel, Côa et Humain chez les Razac, Fongile et Humain chez les Dounac.</p><nav class="chips menu" aria-label="Aller à une fiche"><a href="#f-humains">Humains</a><a href="#f-geants">Géants · Haldings</a><a href="#f-nains">Nains</a><a href="#f-elfes">Elfes · Sylvains</a><a href="#f-halfelins">Halfelins · Gens du Gué</a><a href="#f-orcs">Orcs · Trouvés</a><a href="#f-gobelins">Gobelins</a><a href="#f-gnomes">Gnomes · Korrigans</a><a href="#f-infernis">Infernis · Marqués</a><a href="#f-clanks">Clanks · Ferrés</a><a href="#f-drakonas">Drakonas · Fronts-d’Orage</a><a href="#f-fees">Fées · Gens des Sources</a><a href="#f-faunes">Faunes · Gens des Corniches</a><a href="#f-firbolgs">Firbolgs</a><a href="#f-fongiles">Fongiles · Écouteurs</a><a href="#f-galapas">Galapas · Dos-de-Sel</a><a href="#f-kataris">Kataris · Lestes</a><a href="#f-coas">Côas · Anguillers</a><a href="#f-simiahs">Simiahs · Gens des Cordes</a><a href="#f-aetheris">Aetheris · Aubins</a><a href="#f-lignee-de-la-terre">Lignée de la terre · Glaiseux</a><a href="#f-lignee-de-la-braise">Lignée de la braise · Charbonniers</a><a href="#f-lignee-du-ciel">Lignée du ciel · Noueurs de Vent</a><a href="#f-lignee-de-la-maree">Lignée de la marée · Morgans</a></nav><details class="card" id="f-humains" open><summary><span>Humains (<em>Human</em>) : les Valnorais, les Lymandins, les Fils des Steppes</span></summary><p>La majorité de la population. Il y a les Celtes des Sept Maisons et des Sans-Banc (longues moustaches et cheveux tressés), les Lymandins du comptoir, bruns et habillés à l’orientale, qui passeront toujours pour des hommes des Changeurs, et les Fils des Steppes, des cavaliers de l’est engagés dans les levées.</p>
+<div class="visages"><figure class="fig"><img src="img/valnorais.jpg" alt="Dans une ruelle en pente pleine de boue, un Celte moustachu en cape à carreaux retient de tout son poids une charrette qui lui descend dessus et engueule deux hommes qui accourent plus haut ; une oie et des enfants s&#x27;écartent" loading="lazy"><figcaption>Un Valnorais, dans une rue en pente.</figcaption></figure><figure class="fig"><img src="img/lymandins.jpg" alt="Une changeuse lymandine brune, en robe drapée bleu sombre, lève sa balance de bronze hors de portée d&#x27;un débardeur furieux, pendant que du vin coule d&#x27;un filet d&#x27;amphores sur le quai" loading="lazy"><figcaption>Une changeuse lymandine, sur les quais de la Vaune.</figcaption></figure><figure class="fig"><img src="img/steppes.jpg" alt="Un cavalier des steppes au galop, bonnet de feutre et cuirasse de lamelles lacées de rouge, tire à l&#x27;arc par-dessus la croupe de son cheval, devant une ligne de lanciers celtes, au soleil couchant" loading="lazy"><figcaption>Un Fils des Steppes, au service d’une levée.</figcaption></figure></div>
+
+<ul>
+<li><strong>Capacités :</strong> Endurance élevée (<em>High Stamina</em>) et Adaptabilité (<em>Adaptability</em>), sans changement.</li>
+</ul></details><details class="card" id="f-geants" open><summary><span>Géants (<em>Giant</em>) : les Haldings</span></summary><p>Ceux du Col ont une tête de plus que les Celtes, ceux de Haldgard dépassent largement les deux mètres, avec l’arcade lourde, la mâchoire carrée et une voix qui fait vibrer les bancs. Les premiers vivent dans les Marches, servent dans les levées et dépendent des maisons Dastre, Grisborne et Lovel, les seconds se louent comme mercenaires au plus offrant.</p>
+<div class="visages"><figure class="fig"><img src="img/geants.jpg" alt="Une guerrière halding en longue cotte de mailles, anneaux d&#x27;or aux bras, brandit sa hache dans la neige, des lanciers derrière elle et une tour de guet en feu sur la crête" loading="lazy"><figcaption>Une Halding du Col, un matin d’hiver.</figcaption></figure></div>
+
+<ul>
+<li><strong>Carcasse du Nord</strong> (<em>Endurance</em>) : une carrure de géant et les hivers du col, ce qui permet d’encaisser des coups qui tueraient un Celte. <em>Effet :</em> une case de Points de vie de plus à la création.</li>
+<li><strong>Allonge</strong> (<em>Reach</em>) : de longs bras et des armes à leur taille (hache à long manche, angon, épée longue). <em>Effet :</em> tout ce qui a une portée Mêlée (arme, capacité, sort) compte comme ayant une portée Très proche.</li>
+</ul></details><details class="card" id="f-nains" open><summary><span>Nains (<em>Dwarf</em>) : les Gens des Hautes-Forges</span></summary><p>Un mètre trente, presque aussi larges que hauts, une barbe épaisse, le nez fort, et les avant-bras couverts de cicatrices de brûlures. Avec l’âge leur peau prend le gris de la pierre. On croise à leur comptoir de Valnor des marchands, des fondeurs et des gardes, et ailleurs en ville quelques exilés. Personne ne travaille le métal comme eux, et à l’étranger ils refusent d’en parler.</p>
+<div class="visages"><figure class="fig"><img src="img/nains.jpg" alt="Devant une forge, un Nain très trapu tient à deux mains sa longue lame bleue au-dessus de sa tête ; le grand guerrier qui vient de frapper dessus n&#x27;a plus qu&#x27;un tronçon d&#x27;épée dans les mains, l&#x27;autre moitié vole dans les étincelles et la foule recule" loading="lazy"><figcaption>Un maître-forgeron des Hautes-Forges, avec un futur client.</figcaption></figure></div>
+
+<ul>
+<li><strong>Capacités :</strong> Peau épaisse (<em>Thick Skin</em>) et Robustesse accrue (<em>Increased Fortitude</em>), sans changement.</li>
+</ul></details><details class="card" id="f-elfes" open><summary><span>Elfes (<em>Elf</em>) : les Sylvains</span></summary><p>Grands, pâles, de longues oreilles pointues et un visage beaucoup trop jeune pour leur regard. Ils ne dorment pas mais entrent dans la transe du sommeil, les yeux ouverts, ce qui surprend toujours un peu la première fois. Ils viennent de Sylvebrume, mettent longtemps à faire confiance, et descendent à Valnor pour vendre leurs simples ou servir au Nemeton.</p>
+<div class="visages"><figure class="fig"><img src="img/elfes.jpg" alt="Une Elfe brune, en cotte d&#x27;écailles de cuir et jupe verte brodée de feuilles de chêne, un brin de gui à la ceinture, bande un grand arc, debout sur un tronc moussu ; plus loin un autre archer encapuchonné, et un jeune cerf qui s&#x27;enfuit" loading="lazy"><figcaption>Une Sylvaine, à la lisière de Sylvebrume.</figcaption></figure></div>
+
+<ul>
+<li><strong>Capacités :</strong> Réactions rapides (<em>Quick Reactions</em>) et Transe céleste (<em>Celestial Trance</em>), sans changement.</li>
+</ul></details><details class="card" id="f-halfelins" open><summary><span>Halfelins (<em>Halfling</em>) : les Gens du Gué</span></summary><p>Le petit peuple des lagunes et des gués, pas plus haut qu’un enfant de huit ans : vifs, bronzés, les cheveux bouclés, les oreilles un peu pointues, pieds nus en toute saison, et réputés chanceux au point qu’on leur touche l’épaule avant de jouer aux dés. Ils sont bateliers, passeurs, pêcheurs ou contrebandiers, le plus souvent pour les Orven ou pour les Razac.</p>
+<div class="visages"><figure class="fig"><img src="img/halfelins.jpg" alt="À la nuit tombante, une petite batelière pieds nus et en bonnet pousse sa barque à la perche sur une rivière en crue ; quatre grands passagers trempés sont assis au fond, l&#x27;un tient une torche, et des cavaliers arrivent trop tard sur la rive" loading="lazy"><figcaption>Une passeuse du Gué, avec des clients pressés de partir.</figcaption></figure></div>
+
+<ul>
+<li><strong>Capacités :</strong> Porte-bonheur (<em>Luck Bringer</em>) et Boussole intérieure (<em>Internal Compass</em>), sans changement.</li>
+</ul></details><details class="card" id="f-orcs" open><summary><span>Orcs (<em>Orc</em>) : les Trouvés</span></summary><p>Des enfants perdus, ramassés seuls dans les Marches, dont personne n’a jamais retrouvé les parents. Les patrouilles en ont ramené quelques dizaines, élevés par des familles du coin, par une levée ou par personne en particulier, et le nom leur est resté à l’âge adulte. Ils deviennent grands, lourds, le front bas, la mâchoire énorme, les oreilles pointues, la peau grise avec un reflet verdâtre. Ils parlent, travaillent et ronflent comme tout le monde. Aucun ne sait d’où il vient, et les gens polis ne posent pas la question.</p>
+<div class="visages"><figure class="fig"><img src="img/trouves.jpg" alt="Un Trouvé à la peau grise, en cuirasse de plaques et tunique à carreaux, saute une palissade éventrée, massue levée, son bouclier à la roue à sept rayons planté de deux lances brisées ; des guerriers celtes derrière lui, d&#x27;autres lances devant" loading="lazy"><figcaption>Un Trouvé des levées, à l’assaut d’une palissade.</figcaption></figure></div>
+
+<ul>
+<li><strong>Acharné</strong> (<em>Sturdy</em>) : à bout de forces un Trouvé ne recule plus, il se ramasse, tête basse, et frappe tout ce qui approche. <em>Effet :</em> quand il ne vous reste qu’1 Point de vie, les attaques contre vous ont le désavantage.</li>
+<li><strong>Férocité</strong> (<em>Tusks</em>) : une rage froide au corps à corps, avec coups de tête, de coude, de genou, etc. <em>Effet :</em> quand vous réussissez une attaque contre une cible en portée Mêlée, vous pouvez dépenser 1 Espoir pour lui infliger 1d6 dégâts de plus.</li>
+</ul></details><details class="card" id="f-gobelins" open><summary><span>Gobelins (<em>Goblin</em>) : les Gobelins des Ravins</span></summary><p>Un mètre de haut, très nerveux, la peau gris cendre à reflets verts, le nez crochu, de petits yeux jaunes et de longues oreilles percées d’anneaux. Un petit peuple rusé et rancunier des ravins du nord-est, qui vit des droits de passage sur ses ponts de cordes. On en voit à tous les marchés de Valnor comme guides, colporteurs ou contrebandiers.</p>
+<div class="visages"><figure class="fig"><img src="img/gobelins.jpg" alt="Un Gobelin gris au nez crochu, longue oreille percée d&#x27;anneaux, pièces d&#x27;armure dépareillées et genouillère de laiton, file sur un pont de cordes au-dessus d&#x27;un ravin, un gobelet d&#x27;argent à la main, pendant qu&#x27;une planche casse sous lui et qu&#x27;on le poursuit" loading="lazy"><figcaption>Un Gobelin des Ravins, sur le chemin du retour.</figcaption></figure></div>
+
+<ul>
+<li><strong>Pied des ravins</strong> (<em>Surefooted</em>) : quand on a appris à marcher sur les planches d’un pont de cordes, on ne trébuche plus. <em>Effet :</em> vous ignorez le désavantage sur vos jets d’Agilité.</li>
+<li><strong>Flair du danger</strong> (<em>Danger Sense</em>) : à force de vivre de passages et de trahisons on sent venir le mauvais coup. <em>Effet :</em> une fois par repos, marquez 1 Stress pour forcer un adversaire à relancer une attaque contre vous ou contre un allié en portée Très proche.</li>
+</ul></details><details class="card" id="f-gnomes" open><summary><span>Gnomes (<em>Gnome</em>) : les Korrigans</span></summary><p>Le peuple des pierres levées, à Kerhill et dans les landes de Port-Morvan. Moins d’un mètre, la tête un peu grosse, des cheveux raides comme de la bruyère (aucun bonnet ne tient), la peau brune et plissée, de longs bras et des mains aussi grandes que celles d’un forgeron. Ils réparent tout ce qu’on leur confie, et parfois aussi ce qu’on ne leur a pas confié. À Valnor ils travaillent chez les serruriers et les orfèvres. Les vieilles gens leur laissent un bol de lait sur le seuil, dont ils ont horreur.</p>
+<div class="visages"><figure class="fig"><img src="img/korrigans.jpg" alt="À l&#x27;aube, devant une ferme de pierre, un Korrigan pieds nus, les cheveux en bataille et un marteau à la main, repousse d&#x27;une grimace le bol de lait que lui tend une vieille femme ; à côté, le chaudron de bronze qu&#x27;il a réparé, des outils, et des pierres levées sur la lande" loading="lazy"><figcaption>Un Korrigan, qu’on remercie.</figcaption></figure></div>
+
+<ul>
+<li><strong>Grandes mains</strong> (<em>Nimble Fingers</em>) : personne ne comprend comment des mains pareilles enfilent une aiguille, mais elles le font. <em>Effet :</em> lors d’un jet de Finesse, vous pouvez dépenser 2 Espoir pour relancer votre dé d’Espoir.</li>
+<li><strong>Pas de côté</strong> (<em>Flicker Step</em>) : ils passent derrière une pierre, un arbre ou un tonneau, et ressortent de derrière un autre. <em>Effet :</em> une fois par scène, vous pouvez vous téléporter jusqu’à un point que vous voyez en portée Loin.</li>
+</ul></details><details class="card" id="f-infernis" open><summary><span>Infernis (<em>Infernis</em>) : les Marqués</span></summary><p>Des yeux entièrement dorés, la peau d’un rouge de cuivre et toujours brûlante, une voix qui porte trop. Ce sont les enfants des captifs d’Asharan, nés là-bas ou d’une mère rachetée, et il y en a quelques-uns dans chaque quartier du Bas-Valnor. L’Aube se méfie d’eux, alors que personne ne déteste Asharan autant qu’eux.</p>
+<div class="visages"><figure class="fig"><img src="img/infernis.jpg" alt="Sur un marché, une femme à la peau rouge de cuivre et aux yeux dorés, une chaîne enroulée au poing, arrête le bras d&#x27;un marchand qui levait son fouet ; un enfant ramasse une pierre" loading="lazy"><figcaption>Une Marquée, au marché.</figcaption></figure></div>
+
+<ul>
+<li><strong>Déjà brûlé</strong> (<em>Fearless</em>) : après ce qu’ils ont vécu là-bas il ne leur reste plus beaucoup de peur. <em>Effet :</em> quand vous obtenez un jet avec la Peur, vous pouvez marquer 2 Stress pour en faire un jet avec l’Espoir.</li>
+<li><strong>Regard d’or</strong> (<em>Dread Visage</em>) : peu de gens arrivent à soutenir ce regard. <em>Effet :</em> vous avez l’avantage aux jets pour intimider des créatures hostiles.</li>
+</ul></details><details class="card" id="f-clanks" open><summary><span>Clanks (<em>Clank</em>) : les Ferrés</span></summary><p>Des enfants de débiteurs, des otages et des orphelins que les maîtres-fondeurs des Hautes-Forges ont rachetés et formés à un seul métier (forgeron, mineur, porteur, garde, comptable, etc.). À force de vivre dans les forges le métal leur est passé dans le sang : les veines sombres sous la peau, les mains toujours froides, et un pas beaucoup trop lourd pour leur taille. Ils portent autour du cou le collier de leur dette, et ceux qui ont été mutilés au travail ou à la guerre ont reçu de leurs maîtres une main, un bras ou une jambe en fer bleui.</p>
+<div class="visages"><figure class="fig"><img src="img/clanks.jpg" alt="Un homme aux cheveux gris, les veines sombres le long du bras, collier de fer au cou, soulève de son bras de métal la poutre enflammée d&#x27;une maison pendant que des gens s&#x27;enfuient dessous" loading="lazy"><figcaption>Un Ferré, dans un incendie.</figcaption></figure></div>
+
+<ul>
+<li><strong>Forgé pour un but</strong> (<em>Purposeful Design</em>) : un seul métier, appris depuis l’enfance, au détriment de tout le reste. <em>Effet :</em> choisissez l’Expérience qui correspond à ce métier ; elle gagne un bonus permanent de +1.</li>
+<li><strong>Sommeil de fer</strong> (<em>Efficient</em>) : la discipline des forges, où quelques heures de sommeil suffisent. <em>Effet :</em> pendant un repos court, vous pouvez choisir une action de repos long au lieu d’une action de repos court.</li>
+</ul></details><details class="card" id="f-drakonas" open><summary><span>Drakonas (<em>Drakona</em>) : les Fronts-d’Orage</span></summary><p>Le peuple des Monts du Tonnerre, très loin à l’est, au-delà d’Asharan. L’orage ne s’y arrête pour ainsi dire jamais, et dans un orage il y a de tout : le feu de la foudre, la glace de la grêle, le vent, l’eau. D’après eux Celui qui dort est couché sous leur montagne depuis avant les hommes. C’est lui qui rêve le mauvais temps, et une partie de ses rêves tombe dans la tête des enfants qui naissent sur les pentes. Chacun en garde un seul élément, pour la vie. Ils sont grands, la peau brune et burinée des gens de montagne, les yeux de la couleur de leur élément (braise, bleu de glace, violet d’éclair, gris de pluie), avec au milieu du front une marque en forme de branches, comme celle que la foudre laisse sur les gens qu’elle touche. À l’ouest ils sont mercenaires ou gardes. Aucune loi ne les vise mais, comme les ensorceleurs, ils ont intérêt à ce que quelqu’un d’important réponde d’eux.</p>
+<div class="visages"><figure class="fig"><img src="img/drakonas.jpg" alt="Sous la pluie, sur un quai de Lymande, un garde brun et barbu retient d&#x27;une main la hache d&#x27;un brigand casqué ; sous la manche déchirée, son épaule a durci en verre noir, et un court éclair saute de la marque de son front au casque ; derrière lui un vieux marchand serre un coffret, et un second brigand se protège les yeux" loading="lazy"><figcaption>Un Front-d’Orage, garde sur les quais de Lymande.</figcaption></figure></div>
+
+<ul>
+<li><strong>Peau de tonnerre</strong> (<em>Scales</em>) : quand la foudre tombe sur du sable elle en fait du verre noir, et leur peau réagit de la même façon. Sous un choc très violent elle durcit d’un coup à l’endroit touché, puis tombe en éclats. <em>Effet :</em> quand vous devriez subir des dégâts graves, vous pouvez marquer 1 Stress pour marquer 1 Point de vie de moins.</li>
+<li><strong>Coup d’orage</strong> (<em>Elemental Breath</em>) : la marque du front s’allume, les yeux avec, et le don jaillit droit devant, là où ils regardent. <em>Effet :</em> choisissez votre élément à la création (feu, givre, foudre, vent, etc.) ; votre coup d’orage est une arme d’Instinct de portée Très proche, contre une cible ou un groupe, qui inflige d8 dégâts magiques avec votre Maîtrise.</li>
+</ul></details><details class="card" id="f-fees" open><summary><span>Fées (<em>Faerie</em>) : les Gens des Sources</span></summary><p>Le petit peuple des sources sacrées de Sylvebrume et des vieilles fontaines. Menus, incroyablement légers, un visage sans âge, des yeux très clairs et une peau si fine que la lumière passe un peu au travers. Dans le Bas-Valnor on continue à jeter une pièce dans leurs fontaines, sans le dire au prêtre de l’Aube.</p>
+<div class="visages"><figure class="fig"><img src="img/fees.jpg" alt="Une femme menue, blonde et très pâle, jaillit d&#x27;une fontaine moussue dans une gerbe d&#x27;eau et rattrape une pièce en l&#x27;air ; un guerrier est tombé à la renverse sur la margelle" loading="lazy"><figcaption>Quelqu’un des Sources, et quelqu’un qui ne s’y attendait pas.</figcaption></figure></div>
+
+<ul>
+<li><strong>La Pièce dans la source</strong> (<em>Luckbender</em>) : un mot murmuré à l’eau, une pièce jetée, et la chance tourne. <em>Effet :</em> une fois par session, après un jet d’action de vous-même ou d’un allié consentant en portée Proche, vous pouvez dépenser 3 Espoir pour relancer les dés de Dualité.</li>
+<li><strong>Le Don de l’air</strong> (<em>Wings</em>) : ils s’élèvent sans ailes, comme portés par un courant, le temps d’un bond. <em>Effet :</em> vous pouvez vous déplacer dans les airs jusqu’en portée Proche, mais vous devez finir votre déplacement sur un appui ; après l’attaque d’un adversaire contre vous, vous pouvez marquer 1 Stress pour vous écarter d’un bond et gagner +2 en Esquive contre cette attaque.</li>
+</ul></details><details class="card" id="f-faunes" open><summary><span>Faunes (<em>Faun</em>) : les Gens des Corniches</span></summary><p>Muletiers, bergers et porteurs des pentes des Hautes-Forges et des Monts de Givre, habitués depuis l’enfance à des corniches où personne d’autre ne passe. Petits, noueux, la peau couleur de rocher et les oreilles en pointe, ils ressemblent aux lutins des contes, avec des jambes trop longues pour le reste, d’une force incroyable, et des talons durs comme du bois. Beaucoup dépendent de la maison Grisborne.</p>
+<div class="visages"><figure class="fig"><img src="img/faunes.jpg" alt="Un porteur noueux aux oreilles pointues, une pile de lingots de fer sur le dos, saute pieds nus par-dessus un gouffre, bâton en main ; un muletier le regarde faire, quelqu&#x27;un lui tend la main en face" loading="lazy"><figcaption>Un porteur des Corniches, avec du fer des Hautes-Forges.</figcaption></figure></div>
+
+<ul>
+<li><strong>Bond des corniches</strong> (<em>Caprine Leap</em>) : sauter d’un rocher à l’autre au-dessus du vide, pour eux, c’est marcher. <em>Effet :</em> vous pouvez bondir n’importe où en portée Proche comme un déplacement normal, par-dessus obstacles, gouffres et murs.</li>
+<li><strong>Coup de talon</strong> (<em>Kick</em>) : ils prennent appui sur l’ennemi pour l’envoyer au sol ou pour s’en dégager. <em>Effet :</em> quand vous réussissez une attaque en portée Mêlée, vous pouvez marquer 1 Stress pour infliger 2d6 dégâts de plus et repousser la cible, ou vous-même, en portée Très proche.</li>
+</ul></details><details class="card" id="f-firbolgs" open><summary><span>Firbolgs (<em>Firbolg</em>) : les Fir-Bolg de Kerhill</span></summary><p>Le vieux peuple de Kerhill, celui qui a dressé les menhirs. Très grands, lourds, un visage large et calme qu’on dirait taillé au ciseau, la peau grise comme le granit et tatouée de spirales bleues au pastel. Ils parlent lentement et ne s’énervent jamais. Le Nemeton les accueille avec respect, les Haldings les prennent pour des cousins.</p>
+<div class="visages"><figure class="fig"><img src="img/firbolgs.jpg" alt="Sur une lande au bord de la mer, un Géant pieds nus à la peau grise, tatoué de spirales bleues, en cuirasse d&#x27;osier, repousse de son bouclier cinq guerriers en cotte de mailles qui s&#x27;arc-boutent contre lui et reculent ; il tient dans l&#x27;autre main, baissée, une hache de pierre verte ; son peuple le suit au pas entre des menhirs" loading="lazy"><figcaption>Un Fir-Bolg, à Kerhill, pendant la charge.</figcaption></figure></div>
+
+<ul>
+<li><strong>Charge</strong> (<em>Charge</em>) : une course lente au début, puis impossible à arrêter. <em>Effet :</em> quand vous réussissez un jet d’Agilité pour passer de la portée Loin ou Très loin à la portée Mêlée d’une ou plusieurs cibles, vous pouvez marquer 1 Stress pour infliger 1d12 dégâts physiques à toutes les cibles en portée Mêlée.</li>
+<li><strong>Calme de pierre</strong> (<em>Unshakable</em>) : une patience apprise au pied des menhirs et que rien n’entame. <em>Effet :</em> quand vous devez marquer 1 Stress, lancez 1d6 ; sur un 6, vous ne le marquez pas.</li>
+</ul></details><details class="card" id="f-fongiles" open><summary><span>Fongiles (<em>Fungril</em>) : les Écouteurs des Dounac</span></summary><p>Des familles dounac qui s’occupent depuis six siècles des tombes, des puits et des galeries sous la ville. Le teint pâle des gens qui ne voient jamais le soleil, de grands yeux sombres, une odeur tenace de craie et de terre humide et, quand il fait vraiment noir, une lueur pâle sous la peau, comme celle du bois pourri. L’Aube appelle leur art de la nécromancie.</p>
+<div class="visages"><figure class="fig"><img src="img/fongiles.jpg" alt="Dans une galerie de craie, une femme pâle et encapuchonnée frappe la paroi de son marteau et écoute de l&#x27;autre main ; un mort enveloppé de lin est couché dans une niche, le plafond s&#x27;effrite derrière elle" loading="lazy"><figcaption>Une Écouteuse, sous la ville.</figcaption></figure></div>
+
+<ul>
+<li><strong>La Frappe</strong> (<em>Fungril Network</em>) : un code frappé sur la roche, que chaque Écouteur entend et relaie de galerie en galerie. <em>Effet :</em> faites un jet d’Instinct (12) pour communiquer avec d’autres Écouteurs, à n’importe quelle distance.</li>
+<li><strong>Dernier souvenir</strong> (<em>Death Connection</em>) : une main sur le front d’un mort récent leur suffit pour recueillir un souvenir. <em>Effet :</em> au contact d’un cadavre récent, vous pouvez marquer 1 Stress pour en extraire un souvenir lié à une émotion ou à une sensation de votre choix.</li>
+</ul></details><details class="card" id="f-galapas" open><summary><span>Galapas (<em>Galapa</em>) : les Dos-de-Sel</span></summary><p>Les saulniers des Salines et des marais d’Orme. Très larges, voûtés, la peau épaisse, rougie et craquelée par le sel, avec sur le dos une croûte blanche de deux doigts. Depuis que les satrapes ont brûlé les Salines beaucoup sont montés à Valnor, où ils portent le grain et le sel des Greniers pour la maison Vaubelin.</p>
+<div class="visages"><figure class="fig"><img src="img/galapas.jpg" alt="Un vieux saunier à la peau rougie et craquelée, le dos couvert d&#x27;une croûte de sel, à genoux dans la vase, protège un enfant de son corps pendant qu&#x27;un héron gigantesque lui frappe le dos du bec ; d&#x27;autres saulniers ne bougent plus dans les roseaux" loading="lazy"><figcaption>La Posture du saulnier.</figcaption></figure></div>
+
+<ul>
+<li><strong>Dos de sel</strong> (<em>Shell</em>) : les coups glissent sur la croûte. <em>Effet :</em> vos seuils de dégâts augmentent d’un bonus égal à votre Maîtrise.</li>
+<li><strong>La Posture du saulnier</strong> (<em>Retract</em>) : dans les marais d’Orme vit le Taiseux, une espèce de héron plus haut qu’une maison, couleur de roseau, qui pêche les gens comme les autres pêchent l’anguille. On l’entend mugir toute la nuit, et tant qu’on l’entend tout va bien. Quand il se tait, c’est qu’il est au-dessus de vous. Les enfants des Salines apprennent donc la posture avant de savoir nager : à genoux, le front dans la vase, les mains sur la nuque, et on ne bouge plus. Le bec glisse sur le sel, la bête croit avoir frappé une pierre et s’en va (la plupart du temps). <em>Effet :</em> marquez 1 Stress pour prendre la posture. Tant que vous la gardez vous avez la résistance aux dégâts physiques, mais aussi le désavantage à vos jets d’action, et vous ne pouvez pas vous déplacer.</li>
+</ul></details><details class="card" id="f-kataris" open><summary><span>Kataris (<em>Katari</em>) : les Lestes</span></summary><p>Les gens des îles de la Mer de Sel, minces, souples, d’une agilité incroyable. Le visage étroit, les oreilles fines, et des yeux immenses, d’un vert ou d’un ambre si pâle qu’on les croirait éclairés de l’intérieur. Ils se liment les ongles en pointe dès l’enfance et les durcissent à la résine. Acrobates, matelots, voleurs, et assassins si on y met le prix.</p>
+<div class="visages"><figure class="fig"><img src="img/kataris.jpg" alt="La nuit, une femme brune et mince aux yeux vert pâle, accroupie pieds nus sur un toit de chaume ; derrière elle deux gardes à torches avancent avec peine sur le toit voisin, sous la pleine lune" loading="lazy"><figcaption>Une Leste, sur les toits du Bas-Valnor.</figcaption></figure></div>
+
+<ul>
+<li><strong>Réflexes des toits</strong> (<em>Feline Instincts</em>) : une enfance passée sur les mâts et les toits, qui permet de se rattraper au dernier moment. <em>Effet :</em> lors d’un jet d’Agilité, vous pouvez dépenser 2 Espoir pour relancer votre dé d’Espoir.</li>
+<li><strong>Ongles de résine</strong> (<em>Retracting Claws</em>) : des ongles durcis, et surtout la connaissance des endroits où ça fait mal. <em>Effet :</em> faites un jet d’Agilité pour lacérer une cible en portée Mêlée ; en cas de réussite, elle devient temporairement Vulnérable.</li>
+</ul></details><details class="card" id="f-coas" open><summary><span>Côas (<em>Ribbet</em>) : les Anguillers des Razac</span></summary><p>Les pêcheurs d’anguilles des marais d’Orme et les plongeurs des Razac, qui travaillent sous les quais, dans la Vaune et dans les égouts de Valnor. Ce sont aussi eux qui remontent les noyés, à tant par corps. Longs, maigres, la peau bleuâtre et toujours froide, les yeux presque sans couleur, des cheveux qui ne sèchent jamais tout à fait, et pas bavards du tout. La Garde du Tertre les soupçonne dès que quelque chose passe sous les quais.</p>
+<div class="visages"><figure class="fig"><img src="img/coas.jpg" alt="Sous un quai, un plongeur maigre à la peau bleuâtre, dans l&#x27;eau noire jusqu&#x27;à la taille ; derrière lui un long bras noir et ruisselant a saisi la cheville d&#x27;un homme qui s&#x27;enfuyait sur les planches" loading="lazy"><figcaption>Un Anguiller et son noyé, sous les quais.</figcaption></figure></div>
+
+<ul>
+<li><strong>Souffle long</strong> (<em>Amphibious</em>) : ils restent au fond aussi longtemps que le travail le demande, et personne ne les a jamais vus remonter pour respirer. <em>Effet :</em> vous pouvez respirer et vous déplacer normalement sous l’eau.</li>
+<li><strong>Le Bras du noyé</strong> (<em>Long Tongue</em>) : le premier noyé qu’un Anguiller ramène à sa famille lui doit un service, et il le lui rend toute sa vie. Quand on l’appelle, un long bras d’eau noire sort de l’ombre la plus proche, attrape ou frappe à la place de l’Anguiller, et repart. Il vient partout, même au sec, et laisse toujours une trace de doigts mouillés. <em>Effet :</em> vous pouvez saisir des choses en portée Proche ; marquez 1 Stress pour qu’il frappe, comme une arme de Finesse de portée Proche qui inflige d12 dégâts physiques avec votre Maîtrise.</li>
+</ul></details><details class="card" id="f-simiahs" open><summary><span>Simiahs (<em>Simiah</em>) : les Gens des Cordes</span></summary><p>Le peuple des Hautes-Futaies, à la lisière est de Sylvebrume, qui vit dans des villages de plateformes et de cordes à trente mètres du sol. Secs et nerveux, les bras et les doigts démesurés, la peau brune et striée comme de l’écorce, des yeux vert mousse. Ils viennent vendre en bas le bois, le miel sauvage et les simples qu’ils récoltent là-haut, et les bûcherons des Guildes les détestent.</p>
+<div class="visages"><figure class="fig"><img src="img/simiahs.jpg" alt="Une femme à la peau brune striée comme de l&#x27;écorce passe d&#x27;une corde à l&#x27;autre entre deux chênes géants, au-dessus du vide ; derrière elle un village de plateformes et de ponts de cordes" loading="lazy"><figcaption>Quelqu’un des Cordes, qui rentre chez elle.</figcaption></figure></div>
+
+<ul>
+<li><strong>Grimpeur né</strong> (<em>Natural Climber</em>) : ils grimpent comme on marche et ne tombent jamais. <em>Effet :</em> vous avez l’avantage aux jets d’Agilité d’équilibre et d’escalade.</li>
+<li><strong>Agile</strong> (<em>Nimble</em>) : difficile de toucher quelqu’un qui a passé sa vie à éviter des branches. <em>Effet :</em> +1 permanent en Esquive à la création.</li>
+</ul></details><details class="card" id="f-aetheris" open><summary><span>Aetheris (<em>Aetheris</em>) : les Aubins</span></summary><p>Ils viennent du pays où le soleil se lève, loin derrière Asharan, et descendent d’après eux des premiers prêtres de l’Aube. Grands, minces, les yeux très clairs, avec sur la peau de fines lignes d’or pâle que personne n’a dessinées et qui s’allument au lever du jour. La Rotonde voudrait les montrer à toutes les processions. La plupart préféreraient qu’on leur fiche la paix, et beaucoup finissent matelots, gardes ou messagers.</p>
+<div class="visages"><figure class="fig"><img src="img/aubins.jpg" alt="À l&#x27;aube, une femme pieds nus aux cheveux courts descend doucement vers le pont d&#x27;un bateau à quai, un mousse dans les bras, deux grands pans de lumière transparents ouverts dans son dos ; un docker tend les mains pour prendre l&#x27;enfant, et sur le quai un vieil homme en robe claire ouvre les bras devant la foule" loading="lazy"><figcaption>Une Aubine, gréeuse sur la Vaune, qui aurait préféré qu’on ne la voie pas.</figcaption></figure></div>
+
+<ul>
+<li><strong>Première lueur</strong> (<em>Hallowed Aura</em>) : les lignes s’allument en pleine nuit, une seconde ou deux, et cela suffit à faire relever la tête à tout le monde. <em>Effet :</em> une fois par repos long, quand un allié en portée Proche obtient un jet avec la Peur, vous pouvez en faire un jet avec l’Espoir.</li>
+<li><strong>Voiles d’aube</strong> (<em>Celestial Wings</em>) : deux grands pans de lumière s’ouvrent dans leur dos, sans une plume, et les portent le temps d’un bond. <em>Effet :</em> vous pouvez vous déplacer dans les airs jusqu’en portée Proche, mais vous devez finir votre déplacement sur un appui ; une fois par scène, vous pouvez dépenser 1 Espoir au lieu de marquer un emplacement d’Armure.</li>
+</ul></details><details class="card" id="f-lignee-de-la-terre" open><summary><span>Lignée de la terre (<em>Earthkin</em>) : les Glaiseux</span></summary><p>Les potiers des Basses-Terres, qui vivent au bord de leurs fosses d’argile. Trapus, lents, la peau rouge-brun et craquelée comme un pot trop cuit, avec de l’herbe qui leur pousse dans les cheveux quand ils restent longtemps sans se laver. Ils racontent que leur première aïeule a été pétrie un jour de pluie par quelqu’un qui s’ennuyait. La maison Vaubelin les emploie par villages entiers, puisque tout le grain de la ville dort dans leurs jarres.</p>
+<div class="visages"><figure class="fig"><img src="img/glaiseux.jpg" alt="Sous la pluie, dans un village de potiers aux fours fumants, une femme trapue, pieds nus dans la boue rouge, retient d&#x27;une main une lourde charrette de jarres qui a glissé dans la pente, un bol dans l&#x27;autre main ; deux charretiers sont tombés dans la boue avec leurs cordes, et un vieux potier lève les yeux de son tour" loading="lazy"><figcaption>Une Glaiseuse, qui a décidé de rester là.</figcaption></figure></div>
+
+<ul>
+<li><strong>Peau cuite</strong> (<em>Stoneskin</em>) : à quinze ans ils passent une nuit dans le four, éteint de la veille, et en ressortent nettement plus solides. <em>Effet :</em> à la création, +1 permanent à votre Score d’armure et à vos seuils de dégâts.</li>
+<li><strong>Les pieds dans la terre</strong> (<em>Immovable</em>) : quand un Glaiseux a décidé de rester quelque part, on le contourne. <em>Effet :</em> tant que vous touchez le sol, rien ne peut vous soulever ni vous déplacer contre votre gré.</li>
+</ul></details><details class="card" id="f-lignee-de-la-braise" open><summary><span>Lignée de la braise (<em>Emberkin</em>) : les Charbonniers</span></summary><p>Le peuple des charbonnières, dans les bois autour de Ferrecime. Ils veillent leurs meules jour et nuit depuis tant de générations que le feu a fini par les prendre pour des siens : la peau gris de cendre et fendillée, une lueur rouge au fond des fentes quand ils se fâchent, et des cheveux qui rougeoient dès qu’il y a du vent. Ils vendent leur charbon aux forgerons et aux Nains. L’hiver on les invite volontiers à dîner, mais personne ne leur prête sa grange.</p>
+<div class="visages"><figure class="fig"><img src="img/charbonniers.jpg" alt="La nuit, un homme à la peau gris de cendre, des lueurs rouges au fond des fentes de ses bras, accroupi devant une meule éventrée pleine de braises, la rebouche à mains nues avec une motte de terre ; derrière lui, un bûcheron se protège le visage et un autre lui tend un seau d&#x27;eau" loading="lazy"><figcaption>Un Charbonnier, à qui on propose de l’eau.</figcaption></figure></div>
+
+<ul>
+<li><strong>Ami du feu</strong> (<em>Fireproof</em>) : ils ramassent les braises à la main et ne comprennent pas pourquoi les autres crient. <em>Effet :</em> vous êtes immunisé contre les dégâts des flammes, magiques ou non.</li>
+<li><strong>Souffler sur la lame</strong> (<em>Ignition</em>) : ils soufflent dessus comme sur un tison, et elle prend. <em>Effet :</em> marquez 1 Stress pour enflammer votre arme principale jusqu’à la fin de la scène ; elle éclaire vivement et ses jets de dégâts gagnent 1d6.</li>
+</ul></details><details class="card" id="f-lignee-du-ciel" open><summary><span>Lignée du ciel (<em>Skykin</em>) : les Noueurs de Vent</span></summary><p>Les gens des îles du nord, au large de Haldgard, qui vendent du vent aux marins sous la forme d’une corde à trois nœuds (le premier pour la brise, le deuxième pour le bon vent, et on ne défait jamais le troisième). Maigres, légers, les cheveux toujours un peu en mouvement, même dans une pièce fermée, et une peau légèrement transparente qui prend la couleur du temps, grise sous la pluie et presque bleue les jours de gel. Les bateliers de la maison Orven les paient cher et leur parlent poliment.</p>
+<div class="visages"><figure class="fig"><img src="img/noueurs.jpg" alt="Sur une plage de galets noirs, une vieille femme maigre et très pâle, pieds nus, tient tendue une corde à trois nœuds dont le premier est défait, et le vent part d&#x27;elle ; à côté d&#x27;elle un capitaine barbu se courbe en tenant son bonnet, et plus loin des marins poussent à l&#x27;eau un bateau dont la voile s&#x27;est gonflée" loading="lazy"><figcaption>Une Noueuse de Vent, un jour de vente.</figcaption></figure></div>
+
+<ul>
+<li><strong>Dénouer</strong> (<em>Gale Force</em>) : ils défont un nœud et le vent sort d’un coup. <em>Effet :</em> marquez 1 Stress pour qu’une bourrasque vous emporte, vous ou un allié en portée Très proche, jusqu’à la portée Très loin. Vous contrôlez aussi toujours la vitesse de votre chute.</li>
+<li><strong>Le Nœud au poignet</strong> (<em>Eye of the Storm</em>) : ils nouent un fil autour d’un poignet, et autour de ce poignet l’air ne bouge plus. <em>Effet :</em> dépensez 2 Espoir pour gagner +1 en Esquive, vous ou un allié en portée Mêlée, jusqu’à ce que vous subissiez des dégâts graves ou que vous utilisiez de nouveau cette capacité.</li>
+</ul></details><details class="card" id="f-lignee-de-la-maree" open><summary><span>Lignée de la marée (<em>Tidekin</em>) : les Morgans</span></summary><p>Les gens de l’estran, sur l’Océan Couchant, entre Port-Morvan et Kerhill. Très beaux d’après les marins (qui ajoutent aussitôt qu’il ne faut pas les suivre), la peau nacrée, d’un gris, d’un vert ou d’un bleu qui change avec la marée, et de longs cheveux qui flottent lentement même à l’air. Ils remontent la Vaune avec les barges de sel et travaillent comme pilotes, sauveteurs ou chanteurs. On évite de les vexer avant une traversée.</p>
+<div class="visages"><figure class="fig"><img src="img/morgans.jpg" alt="Au bord des vagues, un jeune homme pâle aux longs cheveux noirs, à genoux, verse de l&#x27;eau de sa paume sur un pêcheur blessé à l&#x27;épaule, assis dans l&#x27;écume ; la femme du pêcheur lui tient la main, des villageois à torches restent en arrière, une barque brisée flotte près des rochers" loading="lazy"><figcaption>Un Morgan, un soir de naufrage.</figcaption></figure></div>
+
+<ul>
+<li><strong>Deux souffles</strong> (<em>Amphibious</em>) : un pour l’air et un pour l’eau, et ils passent de l’un à l’autre sans y penser. <em>Effet :</em> vous pouvez respirer et vous déplacer normalement sous l’eau.</li>
+<li><strong>L’Eau dans la paume</strong> (<em>Lifespring</em>) : un bol, une flaque ou une gourde suffit. Ils gardent l’eau un moment dans la main, et elle referme ce qu’elle touche. <em>Effet :</em> une fois par repos, si vous avez un peu d’eau sous la main, marquez 1 Stress pour effacer 1 Point de vie, sur vous-même ou sur un allié en portée Très proche.</li>
+</ul></details></section>
+<section id="les-classes" class="sub"><h3>Les classes</h3><p>Toutes les classes du livre et du supplément sont jouables, et voici pour chacune sa place à Valnor. Druides, bardes et magiciens trouvent des maîtres en ville sans difficulté. L’ensorceleur n’est pas hors la loi, mais il a tout intérêt à rester discret, sauf si une grande maison le protège. La sorcière et l’occultiste sont nettement plus exposés, et ils font bien d’avoir un autre métier à déclarer.</p><details class="card" id="f-assassin"><summary><span>Assassin (<em>Assassin</em>)</span></summary><p><strong>Domaines :</strong> Lame (<em>Blade</em>) et Minuit (<em>Midnight</em>).</p>
+<p>Quelqu’un dont le métier est de tuer une personne précise, et si possible une seule. Dans une levée on appelle cela un éclaireur et on lui paie à boire, en ville c’est un meurtrier et la famille a droit au prix du sang, donc la plupart exercent un autre métier dans la journée. On raconte que les meilleurs travaillent pour le Velours, lequel n’existe pas d’après tous les gens qu’on a interrogés.</p>
+<ul>
+<li><strong>Guilde des exécuteurs</strong> (<em>Executioners Guild</em>) : un seul coup, bien placé, et il repart par où il est venu.</li>
+<li><strong>Guilde des empoisonneurs</strong> (<em>Poisoners Guild</em>) : il travaille avec des plantes, de la patience et la cuisine des autres.</li>
+</ul></details><details class="card" id="f-barde"><summary><span>Barde (<em>Bard</em>)</span></summary><p><strong>Domaines :</strong> Codex (<em>Codex</em>) et Grâce (<em>Grace</em>).</p>
+<p>Troisième branche de la vieille science, chargée de la mémoire (généalogies, hauts faits, satires). Il a fait ses sept hivers au Four, l’école de l’Ordre des Bardes, ou bien il en est parti avant la fin et il évite le sujet. Chacune des Sept Maisons entretient le sien, et une bonne satire peut faire plus de dégâts au Grand Conseil qu’un vote perdu. Si son chant a des effets réellement magiques il est censé prêter serment à la Maison des Vates, ce que beaucoup évitent de faire.</p>
+<ul>
+<li><strong>Troubadour</strong> (<em>Troubadour</em>) : il chante aux banquets des maisons et devant le plaid.</li>
+<li><strong>Fin Mot</strong> (<em>Wordsmith</em>) : il écrit les discours, les satires et les insultes.</li>
+</ul></details><details class="card" id="f-lutteur"><summary><span>Lutteur (<em>Brawler</em>)</span></summary><p><strong>Domaines :</strong> Vaillance (<em>Valor</em>) et Os (<em>Bone</em>).</p>
+<p>Il se bat à mains nues, et mieux que beaucoup de gens avec une épée. On en trouve chez les débardeurs, à l’enclos des combats, dans les foires et dans les forts du col, où les Haldings règlent presque tout à la lutte, y compris les héritages. La loi interdit de tirer l’arme dans la Halle mais ne dit rien des poings, si bien que plusieurs conseillers ne viennent plus en séance sans le leur.</p>
+<ul>
+<li><strong>Colosse</strong> (<em>Juggernaut</em>) : il passe à travers les portes, les tables et les gens.</li>
+<li><strong>Maître de lutte</strong> (<em>Martial Artist</em>) : il a appris plusieurs écoles (la prise à la ceinture des Haldings, les coups de pied des matelots des îles, etc.) et en change en plein combat.</li>
+</ul></details><details class="card" id="f-druide"><summary><span>Druide (<em>Druid</em>)</span></summary><p><strong>Domaines :</strong> Arcane (<em>Arcana</em>) et Sagesse (<em>Sage</em>).</p>
+<p>Gardien des bois et de la loi ancienne, au Nemeton, à Sylvebrume, à Kerhill, ou dans un simple village où il soigne les gens et coupe le gui en cachette. Il peut prendre une forme de bête. Pour les siens c’est un art sacré, mais en pleine rue la Garde et l’Ordre du Fléau y verront de la sorcellerie, donc prudence.</p>
+<ul>
+<li><strong>Gardien des éléments</strong> (<em>Warden of the Elements</em>) : il parle à la pluie, au vent et à la pierre.</li>
+<li><strong>Gardien du renouveau</strong> (<em>Warden of Renewal</em>) : il soigne les corps et les terres.</li>
+</ul></details><details class="card" id="f-gardien"><summary><span>Gardien (<em>Guardian</em>)</span></summary><p><strong>Domaines :</strong> Lame (<em>Blade</em>) et Vaillance (<em>Valor</em>).</p>
+<p>Celui qui tient la position, dans le mur de boucliers d’une levée, à l’entrée de la Halle avec les Porte-haches ou sur la palissade de Thornborne en pleine brume. Beaucoup sont les leudes d’un chef et ne reculent pas tant que lui ne recule pas.</p>
+<ul>
+<li><strong>Robuste</strong> (<em>Stalwart</em>) : il tient quand tout le monde lâche.</li>
+<li><strong>Vengeance</strong> (<em>Vengeance</em>) : il s’est juré de faire payer un prix du sang resté impayé.</li>
+</ul></details><details class="card" id="f-rodeur"><summary><span>Rôdeur (<em>Ranger</em>)</span></summary><p><strong>Domaines :</strong> Os (<em>Bone</em>) et Sagesse (<em>Sage</em>).</p>
+<p>Forestier, éclaireur des Marches, guide du col, chasseur de primes, bref quelqu’un qui passe plus de temps dehors qu’en ville. Attention, la forêt appartient à des gens : les grandes maisons ont leurs veneurs et leurs chasses gardées, et les braconniers sont pendus.</p>
+<ul>
+<li><strong>Compagnon de bête</strong> (<em>Beastbound</em>) : il a un chien de chasse, un faucon ou un cheval des steppes.</li>
+<li><strong>Explorateur</strong> (<em>Wayfinder</em>) : il connaît les pistes du col du Givre, des ravins et des marais.</li>
+</ul></details><details class="card" id="f-roublard"><summary><span>Roublard (<em>Rogue</em>)</span></summary><p><strong>Domaines :</strong> Grâce (<em>Grace</em>) et Minuit (<em>Midnight</em>).</p>
+<p>Voleur des toits du Bas-Valnor, faussaire, crocheteur, espion. Dans une ville où presque tout s’achète il ne manque pas de travail, surtout s’il a compris qu’un secret se revend plus cher qu’un bijou. Les Razac et les Changeurs paient bien, la Garde du Tertre le traque.</p>
+<ul>
+<li><strong>Marchenuit</strong> (<em>Nightwalker</em>) : il passe par les ombres et les toits.</li>
+<li><strong>Syndicat</strong> (<em>Syndicate</em>) : il a des amis chez les Razac, au comptoir des Changeurs et, paraît-il, au Velours.</li>
+</ul></details><details class="card" id="f-seraphin"><summary><span>Séraphin (<em>Seraph</em>)</span></summary><p><strong>Domaines :</strong> Splendeur (<em>Splendor</em>) et Vaillance (<em>Valor</em>).</p>
+<p>Champion de la Foi de l’Aube. Il garde les hospices et les cloches et fait respecter le droit d’asile, ou sert dans l’Ordre du Fléau. Beaucoup sont des cadets de la maison Tallabrand et la plupart se battent comme eux à la masse.</p>
+<ul>
+<li><strong>Porteur divin</strong> (<em>Divine Wielder</em>) : il a une arme consacrée sous l’oculus de la Rotonde.</li>
+<li><strong>Sentinelle ailée</strong> (<em>Winged Sentinel</em>) : il a reçu la grâce de l’aube, c’est-à-dire deux ailes de lumière pâle qui apparaissent dans son dos pendant le combat et disparaissent ensuite. Elles ne le font pas voler : elles le portent d’un bond jusqu’en portée Proche, et il doit finir son déplacement sur un appui. Ce que le livre permet en vol reste possible pendant ce bond.</li>
+</ul></details><details class="card" id="f-ensorceleur"><summary><span>Ensorceleur (<em>Sorcerer</em>)</span></summary><p><strong>Domaines :</strong> Arcane (<em>Arcana</em>) et Minuit (<em>Midnight</em>).</p>
+<p>Il est né avec la magie dans le sang. Ce n’est pas un crime, et aucune loi ne le vise. Mais la Maison des Vates ne fait prêter serment qu’à ceux qui ont appris, donc il n’a pas de torque d’argent à montrer quand on lui demande des comptes, et l’Ordre du Fléau n’attend qu’un accident pour parler de sorcellerie. La plupart restent discrets et ne montrent leur don qu’à des gens sûrs. Ceux qu’une grande maison protège peuvent se le permettre au grand jour, car le Fléau n’osera pas enfoncer la porte d’une des Sept.</p>
+<ul>
+<li><strong>Origine élémentaire</strong> (<em>Elemental Origin</em>) : il commande au feu, à l’eau, au vent ou à la terre.</li>
+<li><strong>Origine primordiale</strong> (<em>Primal Origin</em>) : il manipule la magie brute, et c’est elle qui inquiète le plus les Vates.</li>
+</ul></details><details class="card" id="f-occultiste"><summary><span>Occultiste (<em>Warlock</em>)</span></summary><p><strong>Domaines :</strong> Effroi (<em>Dread</em>) et Grâce (<em>Grace</em>).</p>
+<p>À Valnor tout le monde doit quelque chose à quelqu’un, l’occultiste comme les autres, sauf que son créancier n’est pas un homme. C’est un mort de la famille, la voix d’une source, un vieux dieu des tertres que plus personne ne nourrit, ou quelque chose qui a répondu un soir au fond d’un puits. Il en reçoit du pouvoir et le rembourse en offrandes. La loi interdit de pactiser avec un démon, et toute la question est donc de savoir si c’en est un, ce que l’Ordre du Fléau tranche en général assez vite.</p>
+<ul>
+<li><strong>Pacte sans fin</strong> (<em>Pact of the Endless</em>) : son créancier refuse qu’il meure avant d’avoir tout remboursé.</li>
+<li><strong>Pacte de colère</strong> (<em>Pact of the Wrathful</em>) : son créancier a des ennemis, et c’est lui qui s’en occupe.</li>
+</ul></details><details class="card" id="f-guerrier"><summary><span>Guerrier (<em>Warrior</em>)</span></summary><p><strong>Domaines :</strong> Lame (<em>Blade</em>) et Os (<em>Bone</em>).</p>
+<p>Lancier d’une levée, Halding à la hache de jet, mercenaire de Haldgard, duelliste de la Haute-Ville, combattant de l’enclos. Un bon guerrier trouve toujours du travail à Valnor.</p>
+<ul>
+<li><strong>Appel des braves</strong> (<em>Call of the Brave</em>) : il a fait Thornborne ou les étés des satrapes.</li>
+<li><strong>Appel du tueur</strong> (<em>Call of the Slayer</em>) : il a appris à tuer ce que les autres préfèrent fuir.</li>
+</ul></details><details class="card" id="f-sorciere"><summary><span>Sorcière (<em>Witch</em>)</span></summary><p><strong>Domaines :</strong> Sagesse (<em>Sage</em>) et Effroi (<em>Dread</em>).</p>
+<p>Celle (ou celui) qu’on va voir à la nuit tombée, par la porte de derrière, pour une fièvre, un mauvais œil, un mari, ou pour poser une question à un mort. Il y en a une dans presque chaque village et plusieurs dans le Bas-Valnor. Les Druides disent que c’est de la vieille science mal apprise, les Vates qu’elle n’a pas prêté serment et l’Aube que c’est de la sorcellerie, ce qui n’empêche personne d’y envoyer sa cuisinière. Elle risque l’exil ou la corde si quelqu’un porte plainte, mais en général c’est aussi elle qui a soigné les enfants du garde.</p>
+<ul>
+<li><strong>Sorcière des haies</strong> (<em>Hedge</em>) : des simples, des nœuds, des amulettes, et une réponse à peu près à tout.</li>
+<li><strong>Sorcière de la lune</strong> (<em>Moon</em>) : elle travaille dehors, la nuit, et sa magie monte et descend avec la lune.</li>
+</ul></details><details class="card" id="f-magicien"><summary><span>Magicien (<em>Wizard</em>)</span></summary><p><strong>Domaines :</strong> Codex (<em>Codex</em>) et Splendeur (<em>Splendor</em>).</p>
+<p>Le mage savant, qui a étudié pour en arriver là. Presque tous sortent de la Maison des Vates, où ils ont prêté serment et reçu leur torque d’argent. Son grimoire ressemble à un registre de marchand (des tablettes de cire reliées par des anneaux), où chaque formule est notée en langage chiffré avec ce qu’elle coûte à celui qui la lance. Les Druides crient au sacrilège, puisque les choses sacrées ne s’écrivent pas.</p>
+<ul>
+<li><strong>École du savoir</strong> (<em>School of Knowledge</em>) : il lit, déchiffre et se souvient.</li>
+<li><strong>École de la guerre</strong> (<em>School of War</em>) : il a servi dans les levées contre les Peaux-Vertes ou les satrapes.</li>
+</ul></details></section>
+<section id="votre-maison" class="sub"><h3>Votre maison</h3><p>Votre maison détermine en grande partie votre place dans la ville : qui vous protège, qui vous écoute et qui se méfie de vous d’office. On peut être du sang de la maison, ou faire partie des milliers de gens de tous métiers qui en dépendent.</p>
+<ul>
+<li><strong>Dastre</strong> (hautes vallées) : cavaliers, fiers et réservés.</li>
+<li><strong>Grisborne</strong> (crête du col) : gens des forts, durs et taciturnes.</li>
+<li><strong>Lovel</strong> (forêt) : dresseurs de chiens de guerre, très loyaux entre eux.</li>
+<li><strong>Ardonne</strong> (chênaies de l’est) : francs et rudes.</li>
+<li><strong>Orven</strong> (rives du fleuve) : habiles et méfiants.</li>
+<li><strong>Vaubelin</strong> (prés et biefs) : prudents et économes.</li>
+<li><strong>Tallabrand</strong> (rochers du col) : fervents de l’Aube mais bons vivants.</li>
+<li><strong>Aucune</strong> : Sans-Banc du Bas-Valnor, Gens des Marches, étranger, affranchi ou banni.</li>
+</ul>
+<p>Vous trouverez le portrait complet de chacune, avec ses armes et sa devise, dans « <a href="#le-grand-conseil-et-les-sept-maisons">Le Grand Conseil et les Sept Maisons</a> », et les autres cas juste après, dans « <a href="#ceux-qui-n-ont-pas-de-maison">Ceux qui n’ont pas de maison</a> ».</p></section>
+<section id="les-communautes" class="sub"><h3>Les communautés</h3><p>Les communautés du livre et du supplément s’appliquent sans changement. La vôtre dit où vous avez grandi, et elle doit être cohérente avec votre maison, donc choisissez la maison d’abord. Quelqu’un du sang des Sept vient en général de la haute ou de l’ordre, un dresseur de chiens des Lovel de la nature, un soldat des forts Grisborne de la guerre, un Razac de la pègre, un Dounac des souterrains, un banni de nulle part. Si les deux ne vont pas ensemble il faut une raison (adoption, mariage, otage, exil, etc.).</p>
+<p>À Valnor elles correspondent à ceci :</p>
+<ul>
+<li><strong>Originaire de la haute</strong> (<em>Highborne</em>) : maisons du Grand Conseil, marchands de Lymande.</li>
+<li><strong>Originaire du savoir</strong> (<em>Loreborne</em>) : Maison des Vates, Nemeton.</li>
+<li><strong>Originaire de l’ordre</strong> (<em>Orderborne</em>) : levées, Garde du Tertre.</li>
+<li><strong>Originaire des falaises</strong> (<em>Ridgeborne</em>) : Haldgard, Hautes-Forges, corniches.</li>
+<li><strong>Originaire des mers</strong> (<em>Seaborne</em>) : lagunes, îles, Salines.</li>
+<li><strong>Originaire de la pègre</strong> (<em>Slyborne</em>) : Bas-Valnor, Velours.</li>
+<li><strong>Originaire des souterrains</strong> (<em>Underborne</em>) : galeries sous la ville.</li>
+<li><strong>Originaire des routes</strong> (<em>Wanderborne</em>) : routes, steppes, déserteurs.</li>
+<li><strong>Originaire de la nature</strong> (<em>Wildborne</em>) : villages de la vallée, Sylvebrume, Kerhill, ravins.</li>
+<li><strong>Originaire du foyer</strong> (<em>Hearthborne</em>) : villages tranquilles du Haut-Val et des Basses-Terres, où tout le monde est cousin.</li>
+<li><strong>Originaire des glaces</strong> (<em>Frostborne</em>) : Haldgard, col du Givre, forts des Marches.</li>
+<li><strong>Originaire des sables</strong> (<em>Duneborne</em>) : caravanes et oasis de l’arrière-pays d’Asharan.</li>
+<li><strong>Originaire de la guerre</strong> (<em>Warborne</em>) : Marches depuis Thornborne, Salines, côtes que les satrapes viennent piller.</li>
+<li><strong>Affranchi</strong> (<em>Freeborne</em>) : captifs rachetés à Asharan, Ferrés qui ont fini de payer leur dette.</li>
+<li><strong>Originaire de nulle part</strong> (<em>Reborne</em>) : bannis, adoptés, Trouvés, défroqués, gens qui ont changé de nom.</li>
+</ul></section>
+<section id="l-equipement-de-depart" class="sub"><h3>L’équipement de départ</h3><p>Prenez l’équipement de Tier 1 du livre avec ses chiffres, le même pour tout le monde quelle que soit la maison. Le tableau indique seulement à quoi il ressemble ici et chez qui on le trouve.</p>
+<div class="tbl"><table class="stack">
+<thead>
+<tr>
+<th>Dans le livre</th>
+<th>À Valnor</th>
+<th>Chez qui</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="
+
+Dans le livre">Épée large (<em>Broadsword</em>)</td>
+<td data-l="À Valnor">Épée longue de série en fer gris, ou lame damassée de cadet</td>
+<td data-l="Chez qui">Levées, Garde du Tertre ; membres des Sept</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Épée longue (<em>Longsword</em>)</td>
+<td data-l="À Valnor">Épée longue à grande poignée, tenue à deux mains</td>
+<td data-l="Chez qui">Dastre, leudes</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Épée à deux mains (<em>Greatsword</em>)</td>
+<td data-l="À Valnor">La longue-lame, haute comme un homme, garde courte</td>
+<td data-l="Chez qui">Grisborne et leurs Haldings</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Hache de bataille (<em>Battleaxe</em>)</td>
+<td data-l="À Valnor">Hache à long manche</td>
+<td data-l="Chez qui">Haldings, bûcherons</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Marteau de guerre (<em>Warhammer</em>)</td>
+<td data-l="À Valnor">Marteau à bec, Fendoir d’Ardonne</td>
+<td data-l="Chez qui">Ardonne (leur arme favorite), Nains, Guildes</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Masse (<em>Mace</em>)</td>
+<td data-l="À Valnor">Masse à ailettes, gourdin de chêne clouté</td>
+<td data-l="Chez qui">Tallabrand, séraphins, Vaubelin, Bas-Valnor</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Dague (<em>Dagger</em>)</td>
+<td data-l="À Valnor">Scramasaxe, couteau à écailler, stylet de Lymande</td>
+<td data-l="Chez qui">Haldings ; Razac ; Lymandins</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Bâton (<em>Quarterstaff</em>)</td>
+<td data-l="À Valnor">Bâton ferré, bâton de chêne des tourbières</td>
+<td data-l="Chez qui">Muletiers, Druides, Vates</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Coutelas (<em>Cutlass</em>)</td>
+<td data-l="À Valnor">Coutelas lourd à un tranchant, sabre des steppes</td>
+<td data-l="Chez qui">Bouchers, bateliers ; Fils des Steppes</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Rapière (<em>Rapier</em>)</td>
+<td data-l="À Valnor">Épée fine lymandine</td>
+<td data-l="Chez qui">Lymandins, duellistes, espions</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Hallebarde (<em>Halberd</em>)</td>
+<td data-l="À Valnor">Serpe emmanchée, guisarme, hache de bronze de la Cité</td>
+<td data-l="Chez qui">Villages ; levées ; Porte-haches</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Lance (<em>Spear</em>)</td>
+<td data-l="À Valnor">Lance à ailettes, épieu à barre, angon</td>
+<td data-l="Chez qui">Levées ; Lovel ; Haldings</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Arc court (<em>Shortbow</em>)</td>
+<td data-l="À Valnor">Arc composite, arc de chasse</td>
+<td data-l="Chez qui">Fils des Steppes ; veneurs</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Arc long (<em>Longbow</em>)</td>
+<td data-l="À Valnor">Grand arc d’if</td>
+<td data-l="Chez qui">Sylvains, éclaireurs des Marches</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Arbalète (<em>Crossbow</em>, <em>Hand Crossbow</em>)</td>
+<td data-l="À Valnor">Arbalète naine, interdite dans les murs : une bonne raison de la cacher</td>
+<td data-l="Chez qui">Hautes-Forges, escortes, contrebandiers</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Épée courte (<em>Shortsword</em>, secondaire)</td>
+<td data-l="À Valnor">Glaive en feuille</td>
+<td data-l="Chez qui">Lovel, Orven</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Petite dague (<em>Small Dagger</em>, secondaire)</td>
+<td data-l="À Valnor">Dague de parade, couteau de botte</td>
+<td data-l="Chez qui">Orven, gens des toits</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Bouclier rond (<em>Round Shield</em>)</td>
+<td data-l="À Valnor">Peint aux armes de la maison : rond, en amande, à six pans, en croissant ou de poing</td>
+<td data-l="Chez qui">Toutes les maisons sauf Grisborne et Vaubelin ; Haldings</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Grand bouclier (<em>Tower Shield</em>)</td>
+<td data-l="À Valnor">Ovale à nervure des levées, grand ovale d’osier, pavois</td>
+<td data-l="Chez qui">Levées ; Vaubelin ; Grisborne</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Fouet (<em>Whip</em>)</td>
+<td data-l="À Valnor">Fouet de bouvier, chaîne de galère</td>
+<td data-l="Chez qui">Éleveurs ; captifs rachetés</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Grappin (<em>Grappler</em>)</td>
+<td data-l="À Valnor">Croc de portefaix, ligne lestée</td>
+<td data-l="Chez qui">Razac, Anguillers, débardeurs</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Gambison (<em>Gambeson</em>)</td>
+<td data-l="À Valnor">Laine matelassée, lin collé</td>
+<td data-l="Chez qui">Tout le monde ; Vaubelin</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Cuir (<em>Leather</em>)</td>
+<td data-l="À Valnor">Cuir bouilli, broigne, écorce laquée</td>
+<td data-l="Chez qui">Ardonne, veneurs, Sylvains</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Cotte de mailles (<em>Chainmail</em>)</td>
+<td data-l="À Valnor">Haubert de fer gris, maille rivetée du nord</td>
+<td data-l="Chez qui">Levées, Haldings</td>
+</tr>
+<tr>
+<td data-l="
+
+Dans le livre">Plates (<em>Full Plate</em>)</td>
+<td data-l="À Valnor">Écailles sur maille, plastron, épaulières à lames, jambières, casque à plaques</td>
+<td data-l="Chez qui">Grisborne, officiers, chefs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les armes magiques du livre sont ici des objets de métier : faucille et bâton du Nemeton, bâton courbe des Vates, disque solaire de l’Aube, baguettes de coudrier, anneaux et bracelets de bronze gravés de spirales.</p>
+<p><strong>Le fer et le rang.</strong> On devine le rang d’un guerrier à la qualité de son métal. Dans le Bas-Valnor et les villages on se bat avec du fer mou, qui plie et qu’on redresse avec le pied, ou carrément avec des outils. Les levées ont du fer gris, solide et sans grâce. Les membres des Sept, et ceux qui en ont les moyens, ont de l’acier damassé. Les Haldings donnent un nom à chaque lame, les Sylvains utilisent un bronze pâle parce que d’après eux le fer crie, et l’acier bleu des Nains est le meilleur du monde, mais ils en vendent les lingots et jamais le procédé.</p></section>
+  </div>
+</section>
+<section id="questions" class="band">
+  <div class="wrap"><div class="read wa">
+    <h2>À m’envoyer avant la première séance</h2>
+    <p>Faites d’abord votre fiche, au niveau 1, en suivant cette page :</p>
+<p><a target="_blank" rel="noopener" href="https://aventure-srd-jdr.fr/SRD-daggerheart/regles/creation-personnage.html">Création de personnage</a> (aventure-srd-jdr.fr)</p>
+<p>Laissez de côté la dernière étape, les liens entre personnages : on les fera ensemble au début de la première séance.</p>
+<p>Puis envoyez-moi le nom de votre personnage, son ascendance, sa classe, sa maison et sa communauté (qui doit être cohérente avec la maison), avec une réponse de deux phrases à chacune de ces questions (chacun pour son personnage) :</p>
+<p><strong>1. Edric Solane</strong> est votre chef. Il était Vate, c’est-à-dire mage de la Cité, et il a quitté la <a href="#magie-et-foi">Maison des Vates</a> il y a vingt ans pour fonder la <a href="#vous">Chambre Grise</a>, le petit bureau d’enquête où vous travaillez. Il choisit les gens pour leur talent et se moque complètement d’où ils viennent.</p>
+<p class="q">Il vous a sorti d’une mauvaise situation (gibet, bordel, champ de bataille, famille...). Laquelle ? Et qu’est-ce que vous lui avez promis en échange ?</p>
+<p><strong>2. Corwin</strong> est le <a href="#les-charges-et-les-usages">Torque des Armes</a>, l’un des deux magistrats suprêmes de Valnor, celui qui commande les levées. Fils de meunier, entré comme simple soldat dans la Septième Levée, il a tenu le <a href="#le-pays-et-les-voisins">fort de Thornborne</a> contre les Peaux-Vertes il y a deux ans. Il en est revenu malade, et il est en train de mourir.</p>
+<p class="q">Il vous a rendu un jour un service que vous ne pourrez jamais lui rendre : il vous a fait citoyen, a gracié un de vos proches, vous a sauvé la vie à Thornborne, a payé vos études... Lequel ?</p>
+<p><strong>3. Samonios</strong> est l’entrée de l’hiver et le début de l’année, dans dix jours. C’est la nuit où l’Autre-Monde touche celui des vivants et où les morts sont censés revenir. On garde les enfants à la maison, même quand on n’y croit pas trop.</p>
+<p class="q">Quelqu’un vous attend cette nuit-là dans le <a href="#la-ville">Bas-Valnor</a> (les quartiers pauvres, au bord de la Vaune). Qui, et qu’est-ce que vous lui avez promis ?</p>
+<p>Une fois votre maison choisie, je vous enverrai à part deux ou trois usages de chez vous que les autres ne connaissent pas. D’ici là, si vous avez la moindre question (une règle, une idée de personnage, un mot qui vous échappe, etc.), demandez-moi !</p>
+  </div></div>
+</section>
+
+
+<style>
+.gloss{display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px;margin:22px 0 0}
+@media(min-width:900px){.gloss{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gloss div{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.gloss dt{font-weight:700;color:#fff8ec}
+.gloss dd{margin:2px 0 0;color:var(--ink)}
+</style>
+<section id="glossaire" class="band alt">
+  <div class="wrap">
+    <h2>Glossaire</h2>
+    <p class="read">Le vocabulaire qu’un Valnorais utilise sans y penser et que vous n’êtes pas censés connaître.</p><dl class="gloss"><div><dt>Angon</dt><dd>Javelot des Haldings, à long fer barbelé, qui se plante dans le bouclier de l’adversaire et l’alourdit.</dd></div><div><dt>Bas-Valnor</dt><dd>Les quartiers pauvres au bord de la Vaune.</dd></div><div><dt>Beltaine</dt><dd>Entrée de l’été, six lunes après Samonios. Élection des Torques, plaid, vote des grandes lois.</dd></div><div><dt>Braies</dt><dd>Pantalon de laine des Celtes.</dd></div><div><dt>Branche à grelots</dt><dd>Insigne des bardes. Quand elle sonne on se tait, et on ne frappe pas celui qui la tient.</dd></div><div><dt>Brenn</dt><dd>Titre de chef de guerre, donné par des guerriers et sans pouvoir légal.</dd></div><div><dt>Carnyx</dt><dd>Grande trompe de guerre en bronze, qui sonne les ordres des levées.</dd></div><div><dt>Chambre Grise</dt><dd>Bureau d’enquête du Grand Conseil, dirigé par Edric Solane. C’est là que vous travaillez.</dd></div><div><dt>Chêne-Roi</dt><dd>Grand chêne du Nemeton, sur lequel les Druides coupent le gui.</dd></div><div><dt>Dounac, Razac</dt><dd>Les deux clans Sans-Banc. Les premiers vivraient sous la ville, les seconds tiennent les quais.</dd></div><div><dt>Doyen</dt><dd>Président du Grand Conseil, à vie. Actuellement Marovar Dastre.</dd></div><div><dt>Enclos des combats</dt><dd>Enclos palissadé où l’on fait combattre des captifs, et quelques volontaires, les jours de fête.</dd></div><div><dt>Fléau (l’Ordre du)</dt><dd>Les chasseurs de l’Aube, qui traquent les mages sans serment et la sorcellerie.</dd></div><div><dt>Four (le)</dt><dd>L’école de l’Ordre des Bardes, une maison sans fenêtre au faubourg des Moulins.</dd></div><div><dt>Garant</dt><dd>Quelqu’un du pays qui répond d’un étranger et paie ses amendes.</dd></div><div><dt>Gui</dt><dd>Breuvage sacré que les Druides donnent aux membres des Sept, à Samonios et à Beltaine.</dd></div><div><dt>Haldings</dt><dd>Les Géants du nord. Ceux du Col vivent dans les Marches et servent les maisons Dastre, Grisborne et Lovel.</dd></div><div><dt>Halle</dt><dd>Siège du Grand Conseil, sur le Tertre.</dd></div><div><dt>Haute-Ville</dt><dd>Les collines des maisons, au-dessus du Bas-Valnor.</dd></div><div><dt>Jarl</dt><dd>Seigneur de guerre de Haldgard.</dd></div><div><dt>Kevred</dt><dd>« la république », nom officiel de l’État. Dans la vie courante on dit Valnor.</dd></div><div><dt>Leudes</dt><dd>Guerriers qui ont juré sur leurs armes de suivre un chef jusqu’à la mort.</dd></div><div><dt>Levées</dt><dd>L’armée de Valnor, des hommes libres répartis en levées numérotées.</dd></div><div><dt>Marches du Nord</dt><dd>Le pays et les forts au-delà du col du Givre.</dd></div><div><dt>Nemeton</dt><dd>Bois sacré des Druides de la Cité, au nord des murs.</dd></div><div><dt>Pavois</dt><dd>Grand bouclier rectangulaire et cintré. C’est sur un pavois qu’on hisse un Brenn.</dd></div><div><dt>Peaux-Vertes</dt><dd>Les clans des Terres Moussues, au nord-est des Marches, qui viennent avec la brume.</dd></div><div><dt>Plaid</dt><dd>Assemblée des hommes libres en armes, à Beltaine, sur le Champ des Boucliers.</dd></div><div><dt>Porte-haches</dt><dd>Garde des Torques, qui porte devant eux la hache de bronze de la Cité.</dd></div><div><dt>Prix du sang</dt><dd>Somme due par un meurtrier à la famille de sa victime.</dd></div><div><dt>Rotonde</dt><dd>Grand temple rond de l’Aube, avec son hospice.</dd></div><div><dt>Samonios</dt><dd>Entrée de l’hiver et début de l’année, la nuit où l’Autre-Monde touche celui des vivants.</dd></div><div><dt>Sans-Banc</dt><dd>Les Dounac, les Razac et ceux qui dépendent d’eux, sans siège au Grand Conseil.</dd></div><div><dt>Satrape</dt><dd>Gouverneur de l’Empire d’Asharan.</dd></div><div><dt>Scramasaxe</dt><dd>Long couteau de combat des Haldings.</dd></div><div><dt>Septième (la)</dt><dd>La levée de Corwin, qui tient les Marches du Nord.</dd></div><div><dt>Serment du Tertre</dt><dd>Serment des fondateurs, qui met hors la loi quiconque voudrait être roi.</dd></div><div><dt>Statère</dt><dd>Pièce d’or de Valnor, frappée d’une couronne brisée, l’emblème de la Kevred.</dd></div><div><dt>Tertre</dt><dd>Colline où se trouve la Halle, et où serait enterré le roi.</dd></div><div><dt>Thornborne</dt><dd>Fort des Marches que la Septième a défendu il y a deux ans.</dd></div><div><dt>Torque</dt><dd>Collier rigide des gens libres. En or massif, il désigne les deux magistrats suprêmes, le Torque des Armes et le Torque de la Cité.</dd></div><div><dt>Trouvé</dt><dd>Enfant perdu, ramassé dans les Marches et élevé par des gens d’ici (le mot sert aussi pour les adultes).</dd></div><div><dt>Vate</dt><dd>Devin de la vieille science, qui lit les présages dans le vol des oiseaux.</dd></div><div><dt>Vieille foi</dt><dd>La religion des Druides, d’avant l’Aube. Son savoir, la vieille science, a trois branches : les Druides, les Vates et les bardes.</dd></div><div><dt>Vouivre</dt><dd>Un des noms de Celui qui dort, surtout près des lacs.</dd></div><div><dt>Welches</dt><dd>Nom que les Haldings donnent aux Celtes.</dd></div></dl>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><p>Nul ne sera roi</p>
+<p lang="en">This product includes materials from the <a href="https://www.daggerheart.com/srd">Daggerheart System Reference Document 2.0</a>, © Critical Role, LLC, under the terms of the <a href="https://darringtonpress.com/license/">Darrington Press Community Gaming License (DPCGL)</a>. Modified: translated into French and adapted to this campaign.</p></div></footer>
+</body>
+</html>
